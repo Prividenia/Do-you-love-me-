@@ -1,1665 +1,1673 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Space Shooter 7.0 - Overdrive & Boss Surge (No Hearts)</title>
-    <style>
-        :root {
-            --accent: #00ffcc;
-            --shield: #38bdf8;
-            --ovr: #f43f5e;
-            --panel-bg: rgba(10, 16, 30, 0.82);
-            --panel-border: rgba(148, 163, 184, 0.24);
-        }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>I LOVE YOU ♡</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Quicksand:wght@500;600;700&display=swap');
 
-        * {
-            box-sizing: border-box;
-            user-select: none;
-            -webkit-user-select: none;
-            -webkit-touch-callout: none;
-        }
+    :root {
+      --bg-1: #ffd6e4;
+      --bg-2: #ffe8ef;
+      --bg-3: #fff9fb;
+      --card-bg: rgba(255, 255, 255, 0.92);
+      --border: rgba(217, 56, 90, 0.22);
+      --border-soft: rgba(255, 118, 156, 0.28);
+      --accent: #e03e68;
+      --accent-2: #ff7fa1;
+      --accent-dark: #b8254b;
+      --text-main: #2a2025;
+      --text-muted: #785b66;
+      --surface-soft: rgba(255, 245, 249, 0.92);
+      --pill-bg: rgba(255, 255, 255, 0.88);
+      --shadow-glow: rgba(224, 62, 104, 0.18);
+      --shadow-card: 0 28px 65px -12px rgba(42, 32, 37, 0.14), 0 12px 28px var(--shadow-glow);
+    }
 
-        body {
-            margin: 0;
-            background:
-                radial-gradient(circle at 50% 10%, rgba(56, 189, 248, 0.1), transparent 45%),
-                radial-gradient(circle at 80% 80%, rgba(244, 63, 94, 0.08), transparent 45%),
-                #04060c;
-            color: #f8fafc;
-            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: space-between;
-            min-height: 100dvh;
-            padding: 8px;
-            overflow: hidden;
-            touch-action: none;
-        }
+    body.is-dec25 {
+      --bg-1: #ffd6de;
+      --bg-2: #e7f6ed;
+      --bg-3: #fff9fa;
+      --border-soft: rgba(45, 138, 86, 0.28);
+      --accent-2: #2d8a56;
+    }
 
-        .btn-3d {
-            position: relative;
-            border: 1px solid rgba(255, 255, 255, 0.18);
-            border-radius: 11px;
-            color: #f8fafc;
-            font-weight: 800;
-            letter-spacing: 0.5px;
-            cursor: pointer;
-            transform: translateY(0) perspective(600px) rotateX(4deg);
-            transition: transform 0.08s ease, box-shadow 0.12s ease, filter 0.12s ease;
-            overflow: hidden;
-            touch-action: manipulation;
-        }
+    body[data-theme="pink"] {
+      --bg-1: #ffd6e7;
+      --bg-2: #ffe5ec;
+      --bg-3: #fff7fa;
+      --accent: #ff4d82;
+      --accent-2: #ff85a1;
+      --accent-dark: #d6336c;
+      --text-main: #351e26;
+      --text-muted: #855e6c;
+      --shadow-glow: rgba(255, 77, 130, 0.2);
+    }
 
-        .btn-3d:hover {
-            filter: brightness(1.12);
-            transform: translateY(-1px) perspective(600px) rotateX(2deg);
-        }
+    body[data-theme="lavender"] {
+      --bg-1: #e4d7ff;
+      --bg-2: #f1ebff;
+      --bg-3: #fbf9ff;
+      --border: rgba(139, 92, 246, 0.24);
+      --border-soft: rgba(183, 148, 244, 0.35);
+      --accent: #8b5cf6;
+      --accent-2: #b794f4;
+      --accent-dark: #6d28d9;
+      --text-main: #291f3d;
+      --text-muted: #6f5f8d;
+      --surface-soft: rgba(249, 245, 255, 0.92);
+      --shadow-glow: rgba(139, 92, 246, 0.2);
+    }
 
-        .btn-3d:active,
-        .btn-3d.is-pressed {
-            transform: translateY(3px) perspective(600px) rotateX(0deg) scale(0.97) !important;
-        }
+    body[data-theme="midnight"] {
+      --bg-1: #3b172d;
+      --bg-2: #1b1226;
+      --bg-3: #100914;
+      --card-bg: rgba(29, 16, 30, 0.92);
+      --border: rgba(255, 117, 173, 0.28);
+      --border-soft: rgba(255, 143, 184, 0.22);
+      --accent: #ff5d9e;
+      --accent-2: #ff8fb8;
+      --accent-dark: #ff9ec4;
+      --text-main: #fff0f6;
+      --text-muted: #c99fb2;
+      --surface-soft: rgba(45, 23, 44, 0.9);
+      --pill-bg: rgba(36, 19, 36, 0.9);
+      --shadow-glow: rgba(255, 93, 158, 0.26);
+      --shadow-card: 0 28px 65px -12px rgba(0, 0, 0, 0.55), 0 12px 28px var(--shadow-glow);
+    }
 
-        #hud {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 5px;
-            width: 100%;
-            max-width: 560px;
-            font-size: 11px;
-            font-weight: 700;
-            background: var(--panel-bg);
-            backdrop-filter: blur(12px);
-            padding: 7px 9px;
-            border-radius: 12px;
-            border: 1px solid var(--panel-border);
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.12);
-            z-index: 3;
-        }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Plus Jakarta Sans', 'Quicksand', sans-serif;
+    }
 
-        .hud-pill {
-            background: rgba(15, 23, 42, 0.78);
-            border: 1px solid rgba(148, 163, 184, 0.15);
-            padding: 4px 7px;
-            border-radius: 7px;
-            white-space: nowrap;
-        }
+    body {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 88px 16px 36px;
+      background:
+        radial-gradient(circle at 14% 16%, var(--bg-1) 0%, transparent 45%),
+        radial-gradient(circle at 86% 84%, var(--bg-2) 0%, transparent 50%),
+        linear-gradient(145deg, var(--bg-3) 0%, var(--bg-2) 100%);
+      overflow-x: hidden;
+      position: relative;
+      transition: background 0.35s ease, color 0.35s ease;
+    }
 
-        .shield-meter-wrap {
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            background: rgba(15, 23, 42, 0.85);
-            border: 1px solid rgba(56, 189, 248, 0.35);
-            padding: 4px 8px;
-            border-radius: 7px;
-        }
+    .bg-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
 
-        .shield-bar-bg {
-            width: 64px;
-            height: 8px;
-            background: #0f172a;
-            border-radius: 999px;
-            overflow: hidden;
-            border: 1px solid rgba(148, 163, 184, 0.25);
-        }
+    .bg-heart {
+      position: absolute;
+      bottom: -40px;
+      color: var(--accent);
+      opacity: 0.16;
+      user-select: none;
+      animation: floatUp linear infinite;
+    }
 
-        #shieldBarFill {
-            height: 100%;
-            width: 100%;
-            background: linear-gradient(90deg, #0284c7, #38bdf8, #00ffcc);
-            transition: width 0.08s linear;
-        }
+    @keyframes floatUp {
+      0% { transform: translateY(0) translateX(0) rotate(0deg); opacity: 0; }
+      15% { opacity: 0.18; }
+      85% { opacity: 0.18; }
+      100% { transform: translateY(-110vh) translateX(26px) rotate(18deg); opacity: 0; }
+    }
 
-        .hud-controls {
-            display: flex;
-            align-items: center;
-            gap: 5px;
-        }
+    .snow-flake {
+      position: fixed;
+      top: -24px;
+      color: #ffffff;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+      pointer-events: none;
+      z-index: 1;
+      user-select: none;
+      animation: snowFall linear forwards;
+    }
 
-        .cfg-btn {
-            padding: 4px 8px;
-            font-size: 10px;
-            border-radius: 8px;
-            background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
-            box-shadow: 0 3px 0 #020617, 0 6px 12px rgba(0, 0, 0, 0.45);
-        }
+    @keyframes snowFall {
+      0% { transform: translateY(0) translateX(0) rotate(0deg); opacity: 0.9; }
+      100% { transform: translateY(105vh) translateX(24px) rotate(180deg); opacity: 0.2; }
+    }
 
-        #fpsBtn { color: #38bdf8; border-color: rgba(56, 189, 248, 0.45); }
-        #qualBtn { color: #fbbf24; border-color: rgba(251, 191, 36, 0.5); }
-        #fsBtn { color: #00ffcc; border-color: rgba(0, 255, 204, 0.45); }
+    .top-bar {
+      position: fixed;
+      top: 12px;
+      left: 12px;
+      right: 12px;
+      z-index: 30;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      pointer-events: none;
+    }
 
-        #gameWrapper {
-            position: relative;
-            width: 100%;
-            max-width: 560px;
-            flex: 1;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin: 5px 0;
-            min-height: 220px;
-        }
+    .top-bar > * { pointer-events: auto; }
 
-        canvas {
-            background-color: #000;
-            border: 2px solid rgba(56, 189, 248, 0.8);
-            border-radius: 10px;
-            box-shadow: 0 0 28px rgba(56, 189, 248, 0.22), 0 18px 40px rgba(0, 0, 0, 0.75);
-            max-width: 100%;
-            max-height: 100%;
-            touch-action: none;
-        }
+    .top-left,
+    .top-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
 
-        #abilityBar {
-            width: 100%;
-            max-width: 560px;
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 5px;
-            margin-bottom: 6px;
-            z-index: 3;
-        }
+    .pill-btn,
+    .badge-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 7px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--pill-bg);
+      backdrop-filter: blur(12px);
+      color: var(--accent-dark);
+      font-size: 0.77rem;
+      font-weight: 700;
+      box-shadow: 0 6px 18px var(--shadow-glow);
+    }
 
-        .cd-box {
-            background: var(--panel-bg);
-            backdrop-filter: blur(10px);
-            border: 1px solid var(--panel-border);
-            border-radius: 9px;
-            padding: 4px 7px;
-            font-size: 10px;
-            font-weight: 700;
-        }
+    .pill-btn {
+      cursor: pointer;
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease;
+    }
 
-        .cd-label {
-            display: flex;
-            justify-content: space-between;
-            margin-bottom: 3px;
-            color: #cbd5e1;
-        }
+    .pill-btn:hover { transform: translateY(-2px) scale(1.04); }
+    .pill-btn:active { transform: scale(0.95); }
+    .pill-btn.toggled-off { opacity: 0.55; }
 
-        .cd-track {
-            width: 100%;
-            height: 5px;
-            background: #1e293b;
-            border-radius: 999px;
-            overflow: hidden;
-        }
+    .theme-bar {
+      display: flex;
+      gap: 3px;
+      background: var(--pill-bg);
+      backdrop-filter: blur(12px);
+      padding: 4px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      box-shadow: 0 6px 18px var(--shadow-glow);
+    }
 
-        .cd-fill { height: 100%; width: 0%; }
-        #cdOvrFill { background: linear-gradient(90deg, #e11d48, #fb7185, #fde047); }
-        #cdDashFill { background: linear-gradient(90deg, #0284c7, #38bdf8); }
-        #cdLaserFill { background: linear-gradient(90deg, #9333ea, #c084fc); }
-        #cdBombFill { background: linear-gradient(90deg, #ea580c, #fbbf24); }
+    .theme-btn {
+      padding: 5px 8px;
+      font-size: 0.73rem;
+      font-weight: 700;
+      border-radius: 999px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: transform 0.18s ease, background 0.2s ease, color 0.2s ease;
+    }
 
-        #touchControls {
-            width: 100%;
-            max-width: 560px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 10px;
-            padding-bottom: 2px;
-            z-index: 3;
-        }
+    .theme-btn:hover { transform: scale(1.06); }
+    .theme-btn:active { transform: scale(0.94); }
+    .theme-btn.active {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #fff;
+      box-shadow: 0 4px 12px var(--shadow-glow);
+    }
 
-        #movePad {
-            width: 108px;
-            height: 108px;
-            border-radius: 50%;
-            background: radial-gradient(circle at 35% 30%, rgba(30, 41, 59, 0.9), rgba(9, 13, 24, 0.96));
-            border: 2px solid rgba(148, 163, 184, 0.35);
-            box-shadow: 0 6px 0 #020617, 0 12px 24px rgba(0, 0, 0, 0.65);
-            position: relative;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            flex-shrink: 0;
-            touch-action: none;
-        }
+    .app-shell {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 515px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
 
-        #movePad::after {
-            content: "MOVE";
-            font-size: 10px;
-            color: #94a3b8;
-            letter-spacing: 1.2px;
-            pointer-events: none;
-        }
+    .stepper {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      background: var(--pill-bg);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px;
+      box-shadow: 0 8px 20px var(--shadow-glow);
+    }
 
-        #stickKnob {
-            width: 40px;
-            height: 40px;
-            border-radius: 50%;
-            background: radial-gradient(circle at 35% 30%, rgba(186, 230, 253, 0.8), rgba(56, 189, 248, 0.32));
-            border: 2px solid #38bdf8;
-            box-shadow: 0 0 14px rgba(56, 189, 248, 0.45);
-            position: absolute;
-            transform: translate(0px, 0px);
-            pointer-events: none;
-        }
+    .step-chip {
+      text-align: center;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 6px 10px;
+      border-radius: 999px;
+      color: var(--text-muted);
+      transition: all 0.25s ease;
+    }
 
-        #actionCluster {
-            display: grid;
-            grid-template-columns: repeat(3, 64px);
-            gap: 6px;
-        }
+    .step-chip.active {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #fff;
+      box-shadow: 0 4px 12px var(--shadow-glow);
+    }
 
-        .pad-btn { height: 48px; font-size: 11px; }
+    .step-chip.done {
+      color: var(--accent-dark);
+      background: var(--surface-soft);
+    }
 
-        #btnFire {
-            background: linear-gradient(180deg, #facc15 0%, #ca8a04 100%);
-            color: #090d16;
-            border-color: rgba(254, 240, 138, 0.7);
-            box-shadow: 0 4px 0 #713f12;
-            font-size: 12px;
-        }
+    .card {
+      width: 100%;
+      background: var(--card-bg);
+      backdrop-filter: blur(18px);
+      border: 1.5px solid var(--border);
+      border-radius: 32px;
+      padding: 28px 24px 26px;
+      text-align: center;
+      box-shadow: var(--shadow-card);
+      animation: popIn 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: border-color 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+    }
 
-        #btnOvr {
-            background: linear-gradient(180deg, #f43f5e 0%, #be123c 100%);
-            box-shadow: 0 4px 0 #881337;
-        }
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.95) translateY(10px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
 
-        #btnBomb {
-            background: linear-gradient(180deg, #f97316 0%, #c2410c 100%);
-            box-shadow: 0 4px 0 #7c2d12;
-        }
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--surface-soft);
+      color: var(--accent-dark);
+      font-size: 0.75rem;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      padding: 6px 15px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+      border: 1px solid var(--border-soft);
+    }
 
-        #btnDash {
-            background: linear-gradient(180deg, #0ea5e9 0%, #0369a1 100%);
-            box-shadow: 0 4px 0 #0c4a6e;
-        }
+    .avatar-ring {
+      width: 104px;
+      height: 104px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      background: linear-gradient(145deg, var(--surface-soft), var(--bg-1));
+      border: 2.5px solid var(--accent-2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 12px 26px var(--shadow-glow);
+      animation: floaty 2.8s ease-in-out infinite;
+    }
 
-        #btnLaser {
-            background: linear-gradient(180deg, #a855f7 0%, #7e22ce 100%);
-            box-shadow: 0 4px 0 #581c87;
-        }
+    .avatar-emoji {
+      font-size: 48px;
+      line-height: 1;
+      user-select: none;
+    }
 
-        #btnPause {
-            background: linear-gradient(180deg, #475569 0%, #1e293b 100%);
-            box-shadow: 0 4px 0 #0f172a;
-        }
+    @keyframes floaty {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
 
-        #desktopHint {
-            font-size: 10px;
-            color: #64748b;
-            text-align: center;
-            margin-top: 2px;
-        }
-    </style>
+    h1 {
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: var(--text-main);
+      letter-spacing: -0.02em;
+      margin-bottom: 6px;
+    }
+
+    .subtitle {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+      min-height: 24px;
+      line-height: 1.45;
+    }
+
+    .inputs-stack {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .name-input {
+      width: 100%;
+      max-width: 310px;
+      padding: 11px 16px;
+      border-radius: 16px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text-main);
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-align: center;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+    }
+
+    .name-input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 4px var(--shadow-glow);
+      transform: translateY(-1px);
+    }
+
+    .name-input::placeholder {
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .input-shake {
+      animation: inputShake 0.36s ease;
+      border-color: var(--accent) !important;
+      box-shadow: 0 0 0 4px var(--shadow-glow);
+    }
+
+    @keyframes inputShake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-7px); }
+      40% { transform: translateX(7px); }
+      60% { transform: translateX(-5px); }
+      80% { transform: translateX(5px); }
+    }
+
+    .btn-group {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 14px;
+      min-height: 62px;
+    }
+
+    button.action-btn {
+      position: relative;
+      overflow: hidden;
+      border: none;
+      border-radius: 999px;
+      padding: 12px 26px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.22s ease, background 0.2s ease, opacity 0.2s ease;
+    }
+
+    #yesBtn {
+      --yes-scale: 1;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #fff;
+      box-shadow: 0 10px 24px var(--shadow-glow);
+      transform: scale(var(--yes-scale));
+      animation: yesPulse 2.2s infinite ease-in-out;
+    }
+
+    #yesBtn.locked {
+      opacity: 0.48;
+      cursor: not-allowed;
+      box-shadow: none;
+      animation: none;
+    }
+
+    #yesBtn.locked::after { display: none; }
+
+    #yesBtn::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -75%;
+      width: 50%;
+      height: 100%;
+      background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+      transform: skewX(-20deg);
+      animation: btnShine 3.2s infinite ease-in-out;
+    }
+
+    @keyframes btnShine {
+      0%, 70% { left: -75%; }
+      100% { left: 130%; }
+    }
+
+    @keyframes yesPulse {
+      0%, 100% { box-shadow: 0 10px 24px var(--shadow-glow); }
+      50% { box-shadow: 0 14px 30px var(--shadow-glow); }
+    }
+
+    #yesBtn:not(.locked):hover {
+      transform: scale(calc(var(--yes-scale) * 1.06)) translateY(-2px);
+      box-shadow: 0 16px 32px var(--shadow-glow);
+    }
+
+    #yesBtn:not(.locked):active { transform: scale(calc(var(--yes-scale) * 0.94)); }
+
+    #noBtn {
+      --no-scale: 1;
+      background: var(--surface-soft);
+      color: var(--text-muted);
+      border: 1.5px solid var(--border);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+      transform: scale(var(--no-scale));
+    }
+
+    #noBtn:hover { background: var(--bg-1); }
+
+    .no-wiggle { animation: noWiggle 0.35s ease; }
+
+    @keyframes noWiggle {
+      0% { transform: scale(var(--no-scale)) rotate(0deg); }
+      25% { transform: scale(calc(var(--no-scale) * 1.08)) rotate(-10deg); }
+      50% { transform: scale(calc(var(--no-scale) * 1.04)) rotate(10deg); }
+      75% { transform: scale(calc(var(--no-scale) * 1.02)) rotate(-5deg); }
+      100% { transform: scale(var(--no-scale)) rotate(0deg); }
+    }
+
+    #envelopeCard { display: none; padding: 34px 24px; }
+
+    .envelope-box {
+      width: 204px;
+      height: 132px;
+      margin: 12px auto 16px;
+      background: linear-gradient(145deg, var(--surface-soft), var(--bg-1));
+      border: 2px solid var(--accent-2);
+      border-radius: 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 16px 34px var(--shadow-glow);
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+      animation: floaty 2.4s ease-in-out infinite;
+    }
+
+    .envelope-box:hover { transform: scale(1.05) translateY(-3px); }
+    .envelope-box:active { transform: scale(0.95); }
+
+    .wax-seal {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #fff;
+      font-size: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 16px var(--shadow-glow);
+      margin-bottom: 6px;
+    }
+
+    .tap-hint {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--accent-dark);
+    }
+
+    #resultCard { display: none; }
+
+    .letter-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 10px;
+      margin-bottom: 8px;
+      padding: 0 6px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--accent-dark);
+    }
+
+    .envelope-badge {
+      display: inline-block;
+      background: var(--bg-1);
+      color: var(--accent-dark);
+      border: 1px solid var(--border-soft);
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-size: 0.73rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .letter-box {
+      text-align: left;
+      background: var(--surface-soft);
+      border: 1.5px dashed var(--accent-2);
+      border-radius: 24px;
+      padding: 20px;
+      color: var(--text-main);
+      line-height: 1.72;
+      font-size: 0.95rem;
+      min-height: 175px;
+      cursor: pointer;
+      box-shadow: inset 0 2px 12px var(--shadow-glow);
+      animation: letterUnfold 0.35s ease-out;
+    }
+
+    @keyframes letterUnfold {
+      from { opacity: 0; transform: translateY(8px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .letter-title {
+      font-weight: 800;
+      color: var(--accent-dark);
+      margin-bottom: 8px;
+      font-size: 1.04rem;
+    }
+
+    .letter-box p { margin-bottom: 10px; }
+
+    .letter-sign {
+      margin-top: 12px;
+      text-align: right;
+      font-weight: 700;
+      color: var(--accent-dark);
+    }
+
+    .action-row {
+      margin-top: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .secondary-btn {
+      padding: 10px 14px;
+      font-size: 0.84rem;
+      background: var(--surface-soft);
+      color: var(--accent-dark);
+      border: 1px solid var(--border);
+    }
+
+    .secondary-btn:hover {
+      background: var(--bg-1);
+      transform: translateY(-2px) scale(1.03);
+    }
+
+    .secondary-btn:active { transform: scale(0.95); }
+
+    /* Saved Favorites Modal/Card */
+    #favoritesCard { display: none; padding: 28px 22px 24px; }
+
+    .fav-list {
+      max-height: 290px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      text-align: left;
+      margin: 10px 0 14px;
+      padding-right: 4px;
+    }
+
+    .fav-item {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 12px 14px;
+    }
+
+    .fav-item-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--accent-dark);
+      margin-bottom: 5px;
+    }
+
+    .fav-item-text {
+      font-size: 0.86rem;
+      color: var(--text-main);
+      line-height: 1.5;
+    }
+
+    .fav-empty {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      padding: 24px 12px;
+    }
+
+    /* Gift Card */
+    #giftCard { display: none; padding: 30px 24px 26px; }
+
+    .gift-filter-bar {
+      display: inline-flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 4px;
+      background: var(--surface-soft);
+      padding: 5px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      margin-bottom: 12px;
+    }
+
+    .gift-filter-btn {
+      padding: 5px 11px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      border-radius: 999px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .gift-filter-btn.active {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #fff;
+      box-shadow: 0 4px 10px var(--shadow-glow);
+    }
+
+    .gift-display-box {
+      background: var(--surface-soft);
+      border: 1.5px solid var(--accent-2);
+      border-radius: 24px;
+      padding: 20px 18px;
+      margin: 8px 0 14px;
+      box-shadow: 0 12px 26px var(--shadow-glow);
+      animation: letterUnfold 0.32s ease;
+    }
+
+    .gift-cat-pill {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--accent-dark);
+      background: var(--bg-1);
+      border: 1px solid var(--border-soft);
+      padding: 2px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .gift-big-emoji {
+      font-size: 44px;
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .gift-heading {
+      font-size: 1.06rem;
+      font-weight: 800;
+      color: var(--accent-dark);
+      margin-bottom: 6px;
+    }
+
+    .gift-desc {
+      font-size: 0.91rem;
+      color: var(--text-main);
+      line-height: 1.58;
+    }
+
+    .custom-gift-row {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      margin-bottom: 14px;
+    }
+
+    .custom-gift-input {
+      flex: 1;
+      max-width: 240px;
+      padding: 9px 14px;
+      border-radius: 14px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text-main);
+      font-size: 0.85rem;
+      font-weight: 600;
+      outline: none;
+    }
+
+    .custom-gift-input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--shadow-glow);
+    }
+
+    .add-gift-btn {
+      padding: 9px 14px;
+      font-size: 0.82rem;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #fff;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+
+    .add-gift-btn:hover { transform: translateY(-1px) scale(1.03); }
+    .add-gift-btn:active { transform: scale(0.95); }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--pill-bg);
+      color: var(--accent-dark);
+      border: 1.5px solid var(--border);
+      backdrop-filter: blur(12px);
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      box-shadow: 0 12px 28px var(--shadow-glow);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 1000;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .heart,
+    .confetti {
+      position: fixed;
+      pointer-events: none;
+      z-index: 999;
+    }
+
+    .heart {
+      color: var(--accent);
+      font-size: 18px;
+      animation: riseFade 0.85s ease-out forwards;
+    }
+
+    @keyframes riseFade {
+      0% { opacity: 0.95; transform: translate(-50%, -50%) scale(0.8); }
+      100% { opacity: 0; transform: translate(-50%, -115%) scale(1.35); }
+    }
+
+    .confetti {
+      font-size: 18px;
+      animation: burstOut 1.15s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes burstOut {
+      0% { opacity: 1; transform: translate(-50%, -50%) scale(0.7) rotate(0deg); }
+      100% { opacity: 0; transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1.25) rotate(140deg); }
+    }
+  </style>
 </head>
-<body>
+<body data-theme="christmas">
 
-    <div id="hud">
-        <div class="hud-pill">SCORE <span id="score" style="color:#00ffcc;">0</span> <span id="combo" style="color:#ffaa00;">x1</span></div>
-        <div class="shield-meter-wrap">
-            <span style="color:#38bdf8;">SHD</span>
-            <div class="shield-bar-bg"><div id="shieldBarFill"></div></div>
-            <span id="shieldPctText" style="color:#e0f2fe;">100%</span>
-        </div>
-        <div class="hud-pill">LVL <span id="level" style="color:#ffaa00;">1</span> • <span id="fpsLive" style="color:#38bdf8;">165 FPS</span></div>
-        <div class="hud-pill"><span id="bombs" style="color:#ff8800;">💣💣</span></div>
-        <div class="hud-controls">
-            <button id="fpsBtn" class="btn-3d cfg-btn" type="button">165 FPS</button>
-            <button id="qualBtn" class="btn-3d cfg-btn" type="button">QUAL: MAX</button>
-            <button id="fsBtn" class="btn-3d cfg-btn" type="button">FULL</button>
-        </div>
+  <div class="bg-layer" id="bgHearts"></div>
+
+  <div class="top-bar">
+    <div class="top-left">
+      <button class="pill-btn" id="homeBtn" type="button" title="Back to Home">
+        <span>← Home</span>
+      </button>
+      <button class="pill-btn" id="favDrawerBtn" type="button" title="Saved Letters">
+        <span id="favCountBadge">♥ Saved (0)</span>
+      </button>
+      <div class="badge-pill" id="specialDayPill" style="display: none;">🎄 Dec 25</div>
     </div>
 
-    <div id="gameWrapper">
-        <canvas id="gameCanvas" width="540" height="640"></canvas>
+    <div class="top-right">
+      <button class="pill-btn" id="snowBtn" type="button" title="Toggle Snowfall">
+        <span>❄️</span>
+      </button>
+
+      <button class="pill-btn" id="soundBtn" type="button" title="Toggle Sound">
+        <span id="soundIcon">🔊</span>
+      </button>
+
+      <div class="theme-bar" aria-label="Color Theme">
+        <button class="theme-btn active" data-theme="christmas" type="button">🎄</button>
+        <button class="theme-btn" data-theme="pink" type="button">♡</button>
+        <button class="theme-btn" data-theme="lavender" type="button">🌷</button>
+        <button class="theme-btn" data-theme="midnight" type="button">🌙</button>
+      </div>
+    </div>
+  </div>
+
+  <main class="app-shell">
+    <div class="stepper" aria-label="Progress">
+      <div class="step-chip active" id="step1">1. Question</div>
+      <div class="step-chip" id="step2">2. Envelope</div>
+      <div class="step-chip" id="step3">3. Letter & Gift</div>
     </div>
 
-    <div id="abilityBar">
-        <div class="cd-box">
-            <div class="cd-label"><span>OVR (Q)</span><span id="cdOvrText">0%</span></div>
-            <div class="cd-track"><div id="cdOvrFill" class="cd-fill"></div></div>
+    <section class="card" id="questionCard">
+      <span class="tag" id="questionTag">I LOVE YOU ♡</span>
+      <div class="avatar-ring">
+        <span class="avatar-emoji" id="questionEmoji">♡🧸</span>
+      </div>
+      <h1>Do you love me?</h1>
+      <p class="subtitle" id="subtitleText">Ilagay muna ang pangalan bago pindutin ang Yes ♡</p>
+
+      <div class="inputs-stack">
+        <input
+          type="text"
+          id="recipientInput"
+          class="name-input"
+          placeholder="Pangalan niya (required)..."
+          maxlength="30"
+        />
+        <input
+          type="text"
+          id="senderInput"
+          class="name-input"
+          placeholder="Pangalan mo / pirma (optional)..."
+          maxlength="30"
+        />
+      </div>
+
+      <div class="btn-group">
+        <button class="action-btn locked" id="yesBtn" type="button" aria-disabled="true">Yes! ♡</button>
+        <button class="action-btn" id="noBtn" type="button">No</button>
+      </div>
+    </section>
+
+    <section class="card" id="envelopeCard">
+      <span class="tag">I LOVE YOU ♡</span>
+      <h1>May sulat para sa'yo!</h1>
+      <p class="subtitle">I-tap ang seal para mabuksan ang random love letter ♡</p>
+
+      <div class="envelope-box" id="openEnvelopeBtn" role="button" tabindex="0" aria-label="Open Love Letter">
+        <div class="wax-seal" id="waxSealIcon">♡</div>
+        <span class="tap-hint">Tap to Open ♡</span>
+      </div>
+    </section>
+
+    <section class="card" id="resultCard">
+      <span class="tag">I LOVE YOU ♡</span>
+      <div class="avatar-ring">
+        <span class="avatar-emoji" id="resultEmoji">🥰♡</span>
+      </div>
+      <h1>I knew it!</h1>
+
+      <div class="letter-meta">
+        <span id="letterCounter">Letter #1 ♡</span>
+        <span id="letterMood">Mood: Sweet</span>
+      </div>
+
+      <div class="letter-box" id="letterBox" title="Tap to finish typing instantly">
+        <span class="envelope-badge">✉ I LOVE YOU ♡</span>
+        <div id="letterContent"></div>
+      </div>
+
+      <div class="action-row">
+        <button class="action-btn secondary-btn" id="saveFavBtn" type="button">♥ Save Letter</button>
+        <button class="action-btn secondary-btn" id="copyBtn" type="button">Copy ♡</button>
+        <button class="action-btn secondary-btn" id="saveTxtBtn" type="button">Save .TXT ♡</button>
+        <button class="action-btn secondary-btn" id="openGiftBtn" type="button">🎁 Gift Wish</button>
+      </div>
+    </section>
+
+    <section class="card" id="favoritesCard">
+      <span class="tag">I LOVE YOU ♡</span>
+      <h1>Saved Letters</h1>
+      <p class="subtitle">Mga na-heart mong nabunot na sulat ♡</p>
+      <div class="fav-list" id="favList"></div>
+      <div class="action-row">
+        <button class="action-btn secondary-btn" id="clearFavBtn" type="button">Clear All</button>
+        <button class="action-btn secondary-btn" id="closeFavBtn" type="button">← Back</button>
+      </div>
+    </section>
+
+    <section class="card" id="giftCard">
+      <span class="tag">I LOVE YOU ♡</span>
+      <h1>Gift Wish Box</h1>
+      <p class="subtitle">Pumili ng category, mag-add ng custom gift, o i-roll ang regalo ♡</p>
+
+      <div class="gift-filter-bar" role="tablist" aria-label="Gift Categories">
+        <button class="gift-filter-btn active" data-cat="all" type="button">🎲 All</button>
+        <button class="gift-filter-btn" data-cat="gadget" type="button">📱 Gadgets</button>
+        <button class="gift-filter-btn" data-cat="more" type="button">🎁 Surprises</button>
+      </div>
+
+      <div class="custom-gift-row">
+        <input
+          type="text"
+          id="customGiftInput"
+          class="custom-gift-input"
+          placeholder="Add custom gift wish..."
+          maxlength="45"
+        />
+        <button class="add-gift-btn" id="addCustomGiftBtn" type="button">+ Add</button>
+      </div>
+
+      <div class="gift-display-box" id="giftDisplayBox">
+        <span class="gift-cat-pill" id="giftCategoryBadge">Gift Wish ♡</span>
+        <span class="gift-big-emoji" id="giftEmoji">🧸☕</span>
+        <div class="gift-heading" id="giftTitle">Cozy Hot Choco & Long Hug</div>
+        <p class="gift-desc" id="giftDesc">Redeemable para sa mainit na inumin, masarap na kwentuhan, at mahigpit na yakap.</p>
+      </div>
+
+      <div class="action-row">
+        <button class="action-btn secondary-btn" id="nextGiftBtn" type="button">🎲 Roll Gift</button>
+        <button class="action-btn secondary-btn" id="copyGiftBtn" type="button">Copy Gift ♡</button>
+        <button class="action-btn secondary-btn" id="backToLetterBtn" type="button">← Letter</button>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toastBox" role="status" aria-live="polite"></div>
+
+  <script>
+    const STORAGE_KEY = "iloveyou_big_update_v2";
+
+    const homeBtn = document.getElementById("homeBtn");
+    const favDrawerBtn = document.getElementById("favDrawerBtn");
+    const favCountBadge = document.getElementById("favCountBadge");
+    const specialDayPill = document.getElementById("specialDayPill");
+    const snowBtn = document.getElementById("snowBtn");
+    const soundBtn = document.getElementById("soundBtn");
+    const soundIcon = document.getElementById("soundIcon");
+    const step1 = document.getElementById("step1");
+    const step2 = document.getElementById("step2");
+    const step3 = document.getElementById("step3");
+    const yesBtn = document.getElementById("yesBtn");
+    const noBtn = document.getElementById("noBtn");
+    const questionCard = document.getElementById("questionCard");
+    const envelopeCard = document.getElementById("envelopeCard");
+    const openEnvelopeBtn = document.getElementById("openEnvelopeBtn");
+    const resultCard = document.getElementById("resultCard");
+    const favoritesCard = document.getElementById("favoritesCard");
+    const favList = document.getElementById("favList");
+    const saveFavBtn = document.getElementById("saveFavBtn");
+    const clearFavBtn = document.getElementById("clearFavBtn");
+    const closeFavBtn = document.getElementById("closeFavBtn");
+    const giftCard = document.getElementById("giftCard");
+    const openGiftBtn = document.getElementById("openGiftBtn");
+    const nextGiftBtn = document.getElementById("nextGiftBtn");
+    const copyGiftBtn = document.getElementById("copyGiftBtn");
+    const backToLetterBtn = document.getElementById("backToLetterBtn");
+    const giftFilterBtns = document.querySelectorAll(".gift-filter-btn");
+    const customGiftInput = document.getElementById("customGiftInput");
+    const addCustomGiftBtn = document.getElementById("addCustomGiftBtn");
+    const giftCategoryBadge = document.getElementById("giftCategoryBadge");
+    const giftEmoji = document.getElementById("giftEmoji");
+    const giftTitle = document.getElementById("giftTitle");
+    const giftDesc = document.getElementById("giftDesc");
+    const subtitleText = document.getElementById("subtitleText");
+    const questionEmoji = document.getElementById("questionEmoji");
+    const waxSealIcon = document.getElementById("waxSealIcon");
+    const recipientInput = document.getElementById("recipientInput");
+    const senderInput = document.getElementById("senderInput");
+    const letterBox = document.getElementById("letterBox");
+    const letterContent = document.getElementById("letterContent");
+    const letterCounter = document.getElementById("letterCounter");
+    const letterMood = document.getElementById("letterMood");
+    const resultEmoji = document.getElementById("resultEmoji");
+    const copyBtn = document.getElementById("copyBtn");
+    const saveTxtBtn = document.getElementById("saveTxtBtn");
+    const toastBox = document.getElementById("toastBox");
+    const bgHearts = document.getElementById("bgHearts");
+    const themeBtns = document.querySelectorAll(".theme-btn");
+
+    // Check if today is Dec 25
+    const nowDate = new Date();
+    const isDec25Today = nowDate.getMonth() === 11 && nowDate.getDate() === 25;
+
+    if (isDec25Today) {
+      document.body.classList.add("is-dec25");
+      specialDayPill.style.display = "inline-flex";
+      specialDayPill.textContent = "🎄 Dec 25 ♡";
+      waxSealIcon.textContent = "🎄";
+    }
+
+    const defaultSubtitle = "Ilagay muna ang pangalan bago pindutin ang Yes ♡";
+    const readySubtitle = "Ready na! Pindutin ang Yes! ♡";
+    const defaultQuestionEmoji = isDec25Today ? "🎄🧸" : "♡🧸";
+    questionEmoji.textContent = defaultQuestionEmoji;
+
+    let soundEnabled = true;
+    let snowEnabled = isDec25Today;
+    let dodgeCount = 0;
+    let currentFormattedLetter = "";
+    let currentFormattedGift = "";
+    let currentLetterNumber = 1;
+    let selectedGiftCategory = "all";
+    let recentIndices = [];
+    let savedFavorites = [];
+    let typeTimer = null;
+    let activeLetterData = null;
+    let toastTimer = null;
+    let previousVisibleCard = questionCard;
+
+    const giftCatalog = [
+      { cat: "gadget", badge: "Gift Wish ♡", emoji: "🎧✨", title: "Wireless Earbuds", desc: "Para malinaw at mas cozy ang mga kwentuhan, music sessions, at tawanan natin." },
+      { cat: "gadget", badge: "Gift Wish ♡", emoji: "⌚💖", title: "Smart Watch", desc: "Para laging naka-track ang steps, reminders, at wellness mo kahit busy ang araw mo." },
+      { cat: "gadget", badge: "Gift Wish ♡", emoji: "📷🌸", title: "Mini Instant Camera", desc: "Para may mahahawakan tayong printed photos ng mga paborito nating memories." },
+      { cat: "gadget", badge: "Gift Wish ♡", emoji: "🔋⚡", title: "Fast Power Bank & Cable Kit", desc: "Para hindi ka ma-lowbat sa mga lakad, biyahe, o mahahabang kwentuhan natin." },
+      { cat: "gadget", badge: "Gift Wish ♡", emoji: "💡🌙", title: "Sunset / Galaxy Lamp", desc: "Para maging kalmado, warm, at aesthetic ang room vibes mo tuwing gabi." },
+      { cat: "gadget", badge: "Gift Wish ♡", emoji: "🎮🧸", title: "Handheld Chill Console", desc: "Para may pang-relax at pang-bonding tayo kapag gusto mo ng light distraction." },
+      { cat: "more", badge: "Gift Wish ♡", emoji: "🧸☕", title: "Cozy Hot Choco & Long Hug", desc: "Para sa mainit na inumin, masarap na kwentuhan, at mahigpit na yakap." },
+      { cat: "more", badge: "Gift Wish ♡", emoji: "🎬🍿", title: "Movie Date Pass", desc: "Isang special movie/chill night ticket para manood ng paboritong palabas." },
+      { cat: "more", badge: "Gift Wish ♡", emoji: "🍰🍓", title: "Sweet Treat", desc: "Isang paboritong dessert o snacks treat dahil deserve mong mapasaya." },
+      { cat: "more", badge: "Gift Wish ♡", emoji: "📸✨", title: "Photo Session", desc: "Tara mag-picture para may bagong memory tayo!" },
+      { cat: "more", badge: "Gift Wish ♡", emoji: "🛍️🎀", title: "Cute Mystery Bag / Wishlist Pick", desc: "Isang surprise gift box o paborito mong item mula sa wishlist mo." },
+      { cat: "more", badge: "Gift Wish ♡", emoji: "💌🌟", title: "VIP Priority Listener Pass", desc: "Kahit anong kwento, tampo, o pangarap mo, full attention ko ay sa'yo." }
+    ];
+
+    function updateFavBadge() {
+      favCountBadge.textContent = `♥ Saved (${savedFavorites.length})`;
+    }
+
+    function savePrefs() {
+      try {
+        const activeTheme = document.body.getAttribute("data-theme") || "christmas";
+        const customGifts = giftCatalog.filter((g) => g.isCustom);
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          theme: activeTheme,
+          soundEnabled,
+          snowEnabled,
+          customGifts,
+          savedFavorites
+        }));
+      } catch (_) {}
+    }
+
+    function applyTheme(themeName) {
+      document.body.setAttribute("data-theme", themeName);
+      themeBtns.forEach((b) => {
+        b.classList.toggle("active", b.dataset.theme === themeName);
+      });
+    }
+
+    function loadPrefs() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) {
+          snowBtn.classList.toggle("toggled-off", !snowEnabled);
+          updateFavBadge();
+          return;
+        }
+        const parsed = JSON.parse(raw);
+        if (parsed.theme) applyTheme(parsed.theme);
+        if (typeof parsed.soundEnabled === "boolean") {
+          soundEnabled = parsed.soundEnabled;
+          soundIcon.textContent = soundEnabled ? "🔊" : "🔇";
+          soundBtn.classList.toggle("toggled-off", !soundEnabled);
+        }
+        if (typeof parsed.snowEnabled === "boolean") {
+          snowEnabled = parsed.snowEnabled;
+        }
+        snowBtn.classList.toggle("toggled-off", !snowEnabled);
+        if (Array.isArray(parsed.customGifts) && parsed.customGifts.length > 0) {
+          giftCatalog.unshift(...parsed.customGifts);
+        }
+        if (Array.isArray(parsed.savedFavorites)) {
+          savedFavorites = parsed.savedFavorites;
+        }
+        updateFavBadge();
+      } catch (_) {
+        updateFavBadge();
+      }
+    }
+    loadPrefs();
+
+    function showToast(msg) {
+      toastBox.textContent = msg;
+      toastBox.classList.add("show");
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toastBox.classList.remove("show");
+      }, 1700);
+    }
+
+    function setStep(activeStep) {
+      [step1, step2, step3].forEach((el, i) => {
+        const s = i + 1;
+        el.classList.toggle("active", s === activeStep);
+        el.classList.toggle("done", s < activeStep);
+      });
+    }
+
+    snowBtn.addEventListener("click", () => {
+      snowEnabled = !snowEnabled;
+      snowBtn.classList.toggle("toggled-off", !snowEnabled);
+      savePrefs();
+      showToast(snowEnabled ? "Snowfall enabled ❄️" : "Snowfall paused");
+    });
+
+    setInterval(() => {
+      if (!snowEnabled) return;
+      const flake = document.createElement("span");
+      flake.className = "snow-flake";
+      flake.textContent = Math.random() > 0.35 ? "❄" : "✦";
+      flake.style.left = `${Math.random() * 100}vw`;
+      flake.style.fontSize = `${11 + Math.random() * 12}px`;
+      const dur = 5 + Math.random() * 5;
+      flake.style.animationDuration = `${dur}s`;
+      document.body.appendChild(flake);
+      setTimeout(() => flake.remove(), dur * 1000 + 200);
+    }, 420);
+
+    soundBtn.addEventListener("click", () => {
+      soundEnabled = !soundEnabled;
+      soundIcon.textContent = soundEnabled ? "🔊" : "🔇";
+      soundBtn.classList.toggle("toggled-off", !soundEnabled);
+      savePrefs();
+      showToast(soundEnabled ? "Sound enabled 🔊" : "Sound muted 🔇");
+    });
+
+    function updateYesButtonState() {
+      const hasName = recipientInput.value.trim().length > 0;
+      if (hasName) {
+        yesBtn.classList.remove("locked");
+        yesBtn.setAttribute("aria-disabled", "false");
+        if (dodgeCount === 0) {
+          subtitleText.textContent = readySubtitle;
+        }
+      } else {
+        yesBtn.classList.add("locked");
+        yesBtn.setAttribute("aria-disabled", "true");
+        if (dodgeCount === 0) {
+          subtitleText.textContent = defaultSubtitle;
+        }
+      }
+    }
+
+    recipientInput.addEventListener("input", updateYesButtonState);
+
+    themeBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        applyTheme(btn.dataset.theme);
+        savePrefs();
+      });
+    });
+
+    const dodgeLines = [
+      { text: "Ayaw mahuli? Pindutin mo na yung Yes! ♡", emoji: "🙈🧸" },
+      { text: "Bilis mo naman! Pero mas mabilis ako magmahal ♡", emoji: "😜💘" },
+      { text: "Hindi mo mahahabol yan! Yes na kasi ♡", emoji: "🍓✨" },
+      { text: "Kunwari pa, pipindutin din ang Yes mamaya ♡", emoji: "🥰♡" },
+      { text: "Lumiit na ang No, lumaki na ang Yes! ♡", emoji: "🎁🎀" }
+    ];
+
+    function displayGiftItem(pick) {
+      const toName = recipientInput.value.trim();
+      giftCategoryBadge.textContent = pick.badge;
+      giftEmoji.textContent = pick.emoji;
+      giftTitle.textContent = pick.title;
+      giftDesc.textContent = pick.desc;
+      currentFormattedGift = `Gift Wish for ${toName}: ${pick.title}\n${pick.desc}`;
+    }
+
+    function showRandomGift() {
+      const pool = selectedGiftCategory === "all"
+        ? giftCatalog
+        : giftCatalog.filter((g) => g.cat === selectedGiftCategory);
+      const pick = pool[Math.floor(Math.random() * pool.length)];
+      displayGiftItem(pick);
+    }
+
+    addCustomGiftBtn.addEventListener("click", () => {
+      const customVal = customGiftInput.value.trim();
+      if (!customVal) {
+        showToast("Ilagay muna ang custom gift wish ♡");
+        customGiftInput.focus();
+        return;
+      }
+      const newGift = {
+        cat: "more",
+        badge: "Gift Wish ♡",
+        emoji: "🎁💖",
+        title: customVal,
+        desc: "Special custom gift wish na idinagdag mo para sa surprise!",
+        isCustom: true
+      };
+      giftCatalog.unshift(newGift);
+      customGiftInput.value = "";
+      savePrefs();
+      displayGiftItem(newGift);
+      spawnConfetti();
+      showToast("Gift wish added ♡");
+    });
+
+    customGiftInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        addCustomGiftBtn.click();
+      }
+    });
+
+    giftFilterBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        giftFilterBtns.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        selectedGiftCategory = btn.dataset.cat;
+        showRandomGift();
+      });
+    });
+
+    openGiftBtn.addEventListener("click", () => {
+      resultCard.style.display = "none";
+      giftCard.style.display = "block";
+      previousVisibleCard = giftCard;
+      showRandomGift();
+      playSweetChime();
+    });
+
+    nextGiftBtn.addEventListener("click", () => {
+      showRandomGift();
+      spawnConfetti();
+    });
+
+    copyGiftBtn.addEventListener("click", () => {
+      if (!currentFormattedGift) return;
+      navigator.clipboard?.writeText(currentFormattedGift).then(() => {
+        showToast("Gift wish copied ♡");
+      });
+    });
+
+    backToLetterBtn.addEventListener("click", () => {
+      giftCard.style.display = "none";
+      resultCard.style.display = "block";
+      previousVisibleCard = resultCard;
+    });
+
+    // Favorites Drawer
+    function renderFavorites() {
+      if (savedFavorites.length === 0) {
+        favList.innerHTML = `<div class="fav-empty">Wala pang na-save na letter. I-tap ang "♥ Save Letter" kapag may nabunot ka ♡</div>`;
+        return;
+      }
+      favList.innerHTML = savedFavorites.map((item) => `
+        <div class="fav-item">
+          <div class="fav-item-top">
+            <span>Letter #${item.number} ♡</span>
+            <span>${item.mood}</span>
+          </div>
+          <div class="fav-item-text">${item.text}</div>
         </div>
-        <div class="cd-box">
-            <div class="cd-label"><span>DASH (SHIFT)</span><span id="cdDashText">RDY</span></div>
-            <div class="cd-track"><div id="cdDashFill" class="cd-fill"></div></div>
-        </div>
-        <div class="cd-box">
-            <div class="cd-label"><span>LASER (X)</span><span id="cdLaserText">RDY</span></div>
-            <div class="cd-track"><div id="cdLaserFill" class="cd-fill"></div></div>
-        </div>
-        <div class="cd-box">
-            <div class="cd-label"><span>NOVA (B)</span><span id="cdBombText">2/4</span></div>
-            <div class="cd-track"><div id="cdBombFill" class="cd-fill"></div></div>
-        </div>
-    </div>
+      `).join("");
+    }
 
-    <div id="touchControls">
-        <div id="movePad">
-            <div id="stickKnob"></div>
-        </div>
-        <div id="actionCluster">
-            <button id="btnFire" class="btn-3d pad-btn" type="button">FIRE</button>
-            <button id="btnOvr" class="btn-3d pad-btn" type="button">OVR</button>
-            <button id="btnBomb" class="btn-3d pad-btn" type="button">NOVA</button>
-            <button id="btnDash" class="btn-3d pad-btn" type="button">DASH</button>
-            <button id="btnLaser" class="btn-3d pad-btn" type="button">LASER</button>
-            <button id="btnPause" class="btn-3d pad-btn" type="button">PAUSE</button>
-        </div>
-    </div>
+    favDrawerBtn.addEventListener("click", () => {
+      const cards = [questionCard, envelopeCard, resultCard, giftCard, favoritesCard];
+      const current = cards.find((c) => c.style.display === "block") || questionCard;
+      if (current !== favoritesCard) {
+        previousVisibleCard = current;
+      }
+      cards.forEach((c) => (c.style.display = "none"));
+      renderFavorites();
+      favoritesCard.style.display = "block";
+    });
 
-    <div id="desktopHint">
-        NO HEARTS • OVR Surge (Q) • PC: WASD/Arrows • Space • B • Shift • X • P • R
-    </div>
+    closeFavBtn.addEventListener("click", () => {
+      favoritesCard.style.display = "none";
+      (previousVisibleCard || questionCard).style.display = "block";
+    });
 
-    <script>
-        const canvas = document.getElementById("gameCanvas");
-        const ctx = canvas.getContext("2d");
-        const wrapper = document.getElementById("gameWrapper");
+    clearFavBtn.addEventListener("click", () => {
+      savedFavorites = [];
+      updateFavBadge();
+      savePrefs();
+      renderFavorites();
+      showToast("Saved letters cleared");
+    });
 
-        const scoreEl = document.getElementById("score");
-        const comboEl = document.getElementById("combo");
-        const shieldBarFill = document.getElementById("shieldBarFill");
-        const shieldPctText = document.getElementById("shieldPctText");
-        const levelEl = document.getElementById("level");
-        const fpsLiveEl = document.getElementById("fpsLive");
-        const bombsEl = document.getElementById("bombs");
+    saveFavBtn.addEventListener("click", () => {
+      if (!currentFormattedLetter) return;
+      const exists = savedFavorites.some((f) => f.number === currentLetterNumber && f.text === currentFormattedLetter);
+      if (exists) {
+        showToast("Naka-save na ito sa favorites ♡");
+        return;
+      }
+      savedFavorites.unshift({
+        number: currentLetterNumber,
+        mood: letterMood.textContent.replace("Mood: ", ""),
+        text: currentFormattedLetter
+      });
+      if (savedFavorites.length > 50) savedFavorites.pop();
+      updateFavBadge();
+      savePrefs();
+      showToast(`Letter #${currentLetterNumber} saved to favorites ♥`);
+    });
 
-        const fpsBtn = document.getElementById("fpsBtn");
-        const qualBtn = document.getElementById("qualBtn");
-        const fsBtn = document.getElementById("fsBtn");
+    const heartGlyphs = isDec25Today ? ["♡", "♥", "💕", "🎄", "✨"] : ["♡", "♥", "💕", "✨"];
+    for (let i = 0; i < 18; i++) {
+      const span = document.createElement("span");
+      span.className = "bg-heart";
+      span.textContent = heartGlyphs[i % heartGlyphs.length];
+      span.style.left = `${Math.random() * 100}%`;
+      span.style.fontSize = `${16 + Math.random() * 18}px`;
+      span.style.animationDuration = `${9 + Math.random() * 9}s`;
+      span.style.animationDelay = `${Math.random() * 8}s`;
+      bgHearts.appendChild(span);
+    }
 
-        const cdOvrFill = document.getElementById("cdOvrFill");
-        const cdDashFill = document.getElementById("cdDashFill");
-        const cdLaserFill = document.getElementById("cdLaserFill");
-        const cdBombFill = document.getElementById("cdBombFill");
-        const cdOvrText = document.getElementById("cdOvrText");
-        const cdDashText = document.getElementById("cdDashText");
-        const cdLaserText = document.getElementById("cdLaserText");
-        const cdBombText = document.getElementById("cdBombText");
+    function playSweetChime() {
+      if (!soundEnabled) return;
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        const ctx = new AudioCtx();
+        const notes = [523.25, 659.25, 783.99, 1046.5];
 
-        const fpsOptions = [60, 120, 144, 165];
-        let fpsIndex = 3;
-        let targetFps = fpsOptions[fpsIndex];
-        let qualityMax = true;
+        notes.forEach((freq, idx) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "sine";
+          osc.frequency.value = freq;
 
-        function applyRenderQuality() {
-            const dpr = qualityMax ? Math.min(window.devicePixelRatio || 1, 2) : 1;
-            canvas.width = 540 * dpr;
-            canvas.height = 640 * dpr;
-            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-            qualBtn.innerText = qualityMax ? "QUAL: MAX" : "QUAL: MED";
-        }
+          const start = ctx.currentTime + idx * 0.08;
+          gain.gain.setValueAtTime(0.001, start);
+          gain.gain.exponentialRampToValueAtTime(0.08, start + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.0001, start + 0.45);
 
-        function resizeCanvas() {
-            const rect = wrapper.getBoundingClientRect();
-            const aspect = 540 / 640;
-            let w = rect.width;
-            let h = w / aspect;
-            if (h > rect.height) {
-                h = rect.height;
-                w = h * aspect;
-            }
-            canvas.style.width = `${Math.floor(w)}px`;
-            canvas.style.height = `${Math.floor(h)}px`;
-        }
-
-        window.addEventListener("resize", () => {
-            resizeCanvas();
-            applyRenderQuality();
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(start);
+          osc.stop(start + 0.46);
         });
-        resizeCanvas();
-        applyRenderQuality();
+      } catch (_) {}
+    }
 
-        fpsBtn.addEventListener("click", () => {
-            fpsIndex = (fpsIndex + 1) % fpsOptions.length;
-            targetFps = fpsOptions[fpsIndex];
-            fpsBtn.innerText = `${targetFps} FPS`;
-        });
+    function spawnConfetti() {
+      const icons = isDec25Today ? ["💖", "💕", "✨", "🎄", "🎁", "♡"] : ["💖", "💕", "✨", "🎁", "♡"];
+      const cx = window.innerWidth / 2;
+      const cy = window.innerHeight / 2;
 
-        qualBtn.addEventListener("click", () => {
-            qualityMax = !qualityMax;
-            applyRenderQuality();
-        });
+      for (let i = 0; i < 32; i++) {
+        const el = document.createElement("span");
+        el.className = "confetti";
+        el.textContent = icons[i % icons.length];
+        const angle = (Math.PI * 2 * i) / 32 + (Math.random() - 0.5) * 0.3;
+        const dist = 90 + Math.random() * 175;
+        el.style.left = `${cx}px`;
+        el.style.top = `${cy}px`;
+        el.style.setProperty("--dx", `${Math.cos(angle) * dist}px`);
+        el.style.setProperty("--dy", `${Math.sin(angle) * dist}px`);
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 1150);
+      }
+    }
 
-        fsBtn.addEventListener("click", () => {
-            if (!document.fullscreenElement) {
-                document.documentElement.requestFullscreen?.().catch(() => {});
-            } else {
-                document.exitFullscreen?.().catch(() => {});
-            }
-        });
+    const TOTAL_LETTERS = 2000;
+    const baseOpenings = [
+      "Salamat kasi pinasaya mo ang araw ko ngayon.",
+      "Alam mo bang kahit pagod ako, isang isip ko lang sa'yo ay nagpapagaan na agad ng pakiramdam ko?",
+      "Ang sarap sa pakiramdam na ikaw ang kasama ko sa mga kwento, kulitan, at tawanan.",
+      "Aminin mo na, hindi ka rin nakatakas sa 'Yes' button!",
+      "Parang mainit na tsaa o paboritong kanta sa maulan na araw—ganoon ka-komportable ang presence mo.",
+      "Hinahangaan ko ang puso mo, ang pasensya mo, at ang pagiging totoo mo.",
+      "Kung pwede lang i-save ang magandang energy na binibigay mo, hindi na mauubos ang ngiti ko.",
+      "Bago ka matulog o kahit anong oras, gusto kong ipaalala na mahalaga ka at pinapahalagahan kita.",
+      "Walang kailangan na bongga para mapasaya ako—basta okay ka at masaya, masaya na rin ako.",
+      "Sa dami ng pwedeng magbago sa paligid, palaging may espesyal na lugar para sa'yo dito.",
+      "Kahit simpleng 'kumusta' lang galing sa'yo, malaking bagay na para sa araw ko.",
+      "Isa ka sa pinakamagandang dahilan para ngumiti at magpasalamat."
+    ];
 
-        // --- WEB AUDIO API ---
-        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-        function playSound(type) {
-            if (audioCtx.state === 'suspended') audioCtx.resume();
-            const osc = audioCtx.createOscillator();
-            const gain = audioCtx.createGain();
-            osc.connect(gain);
-            gain.connect(audioCtx.destination);
-            const now = audioCtx.currentTime;
+    const baseClosings = [
+      "Kahit simpleng bagay lang, iba talaga ang ngiti ko kapag ikaw ang dahilan.",
+      "Keep being kind, genuine, and radiant—bagay na bagay sa'yo ang ngumiti.",
+      "Nandito ako palagi para sumuporta, makinig, at magpasaya sa'yo.",
+      "Sana lagi kang safe, healthy, at puno ng good vibes araw-araw.",
+      "Hindi man tayo palaging magkapareho ng schedule, totoo at buo ang pagpapahalaga ko sa'yo.",
+      "Excited ako sa mas marami pang memories at tawanan na pagsasaluhan natin."
+    ];
 
-            if (type === 'shoot') {
-                osc.type = 'square';
-                osc.frequency.setValueAtTime(620, now);
-                osc.frequency.exponentialRampToValueAtTime(160, now + 0.08);
-                gain.gain.setValueAtTime(0.055, now);
-                gain.gain.exponentialRampToValueAtTime(0.01, now + 0.08);
-                osc.start(now); osc.stop(now + 0.08);
-            } else if (type === 'sniper') {
-                osc.type = 'sawtooth';
-                osc.frequency.setValueAtTime(980, now);
-                osc.frequency.exponentialRampToValueAtTime(240, now + 0.14);
-                gain.gain.setValueAtTime(0.085, now);
-                gain.gain.exponentialRampToValueAtTime(0.01, now + 0.14);
-                osc.start(now); osc.stop(now + 0.14);
-            } else if (type === 'explosion') {
-                osc.type = 'sawtooth';
-                osc.frequency.setValueAtTime(135, now);
-                osc.frequency.exponentialRampToValueAtTime(18, now + 0.28);
-                gain.gain.setValueAtTime(0.14, now);
-                gain.gain.exponentialRampToValueAtTime(0.01, now + 0.28);
-                osc.start(now); osc.stop(now + 0.28);
-            } else if (type === 'nuke') {
-                osc.type = 'sawtooth';
-                osc.frequency.setValueAtTime(95, now);
-                osc.frequency.exponentialRampToValueAtTime(12, now + 0.65);
-                gain.gain.setValueAtTime(0.24, now);
-                gain.gain.exponentialRampToValueAtTime(0.01, now + 0.65);
-                osc.start(now); osc.stop(now + 0.65);
-            } else if (type === 'powerup' || type === 'secret') {
-                osc.type = 'sine';
-                osc.frequency.setValueAtTime(420, now);
-                osc.frequency.setValueAtTime(660, now + 0.07);
-                osc.frequency.setValueAtTime(980, now + 0.14);
-                gain.gain.setValueAtTime(0.11, now);
-                gain.gain.linearRampToValueAtTime(0.01, now + 0.24);
-                osc.start(now); osc.stop(now + 0.24);
-            } else if (type === 'hit') {
-                osc.type = 'triangle';
-                osc.frequency.setValueAtTime(180, now);
-                osc.frequency.linearRampToValueAtTime(60, now + 0.15);
-                gain.gain.setValueAtTime(0.16, now);
-                gain.gain.linearRampToValueAtTime(0.01, now + 0.15);
-                osc.start(now); osc.stop(now + 0.15);
-            } else if (type === 'laser') {
-                osc.type = 'sawtooth';
-                osc.frequency.setValueAtTime(880, now);
-                osc.frequency.linearRampToValueAtTime(220, now + 0.2);
-                gain.gain.setValueAtTime(0.11, now);
-                gain.gain.linearRampToValueAtTime(0.01, now + 0.2);
-                osc.start(now); osc.stop(now + 0.2);
-            }
+    const moodsList = [
+      { mood: "Sweet", emoji: "🥰♡", sign: "I LOVE YOU ♡" },
+      { mood: "Cute", emoji: "🧸💕", sign: "Yours softly ♡" },
+      { mood: "Grateful", emoji: "🌸✨", sign: "With gratitude ♡" },
+      { mood: "Playful", emoji: "😜💘", sign: "Your favorite ♡" },
+      { mood: "Cozy", emoji: "☕💕", sign: "Warmest hugs ♡" },
+      { mood: "Admiring", emoji: "🌟💖", sign: "Always cheering for you ♡" },
+      { mood: "Romantic", emoji: "🌹💞", sign: "Yours endlessly ♡" },
+      { mood: "Cheerful", emoji: "🎈🍓", sign: "Sending smiles ♡" }
+    ];
+
+    function getLetterByNumber(letterNum) {
+      const idx = letterNum - 1;
+      const openText = baseOpenings[idx % baseOpenings.length];
+      const closeText = baseClosings[Math.floor(idx / baseOpenings.length) % baseClosings.length];
+      const moodObj = moodsList[(idx * 7 + Math.floor(idx / 13)) % moodsList.length];
+      const dec25Note = isDec25Today ? " Merry Christmas ngayong Dec 25!" : "";
+
+      return {
+        number: letterNum,
+        mood: isDec25Today ? "Christmas Sweet" : moodObj.mood,
+        emoji: isDec25Today ? "🎄🥰" : moodObj.emoji,
+        body: `${openText} ${closeText}${dec25Note}`,
+        sign: moodObj.sign
+      };
+    }
+
+    function drawNonRepeatingLetterNumber() {
+      let candidate = Math.floor(Math.random() * TOTAL_LETTERS) + 1;
+      let guard = 0;
+      while (recentIndices.includes(candidate) && guard < 40) {
+        candidate = Math.floor(Math.random() * TOTAL_LETTERS) + 1;
+        guard++;
+      }
+      recentIndices.push(candidate);
+      if (recentIndices.length > 150) {
+        recentIndices.shift();
+      }
+      return candidate;
+    }
+
+    function finishTypingImmediately() {
+      if (!activeLetterData) return;
+      if (typeTimer) {
+        clearInterval(typeTimer);
+        typeTimer = null;
+      }
+      letterContent.innerHTML = `
+        <div class="letter-title">${activeLetterData.greeting}</div>
+        <p>${activeLetterData.body}</p>
+        <div class="letter-sign">${activeLetterData.closingHtml}</div>
+      `;
+    }
+
+    function showRandomLetter() {
+      if (typeTimer) {
+        clearInterval(typeTimer);
+        typeTimer = null;
+      }
+
+      currentLetterNumber = drawNonRepeatingLetterNumber();
+      const item = getLetterByNumber(currentLetterNumber);
+      const toName = recipientInput.value.trim();
+      const fromName = senderInput.value.trim();
+      const greeting = `Dear ${toName},`;
+      const closingHtml = fromName ? `${item.sign.replace(" ♡", "")},<br/>${fromName} ♡` : item.sign;
+      const plainClosing = fromName ? `${item.sign.replace(" ♡", "")},\n${fromName} ♡` : item.sign;
+
+      letterCounter.textContent = `Letter #${currentLetterNumber} ♡`;
+      letterMood.textContent = `Mood: ${item.mood}`;
+      resultEmoji.textContent = item.emoji;
+
+      activeLetterData = { greeting, body: item.body, closingHtml };
+      currentFormattedLetter = `${greeting}\n\n${item.body}\n\n${plainClosing}`;
+
+      letterContent.innerHTML = `
+        <div class="letter-title">${greeting}</div>
+        <p id="typedBody"></p>
+        <div class="letter-sign" id="typedSign" style="opacity: 0; transition: opacity 0.35s ease;">${closingHtml}</div>
+      `;
+
+      const typedBodyEl = document.getElementById("typedBody");
+      const typedSignEl = document.getElementById("typedSign");
+      let charPos = 0;
+
+      typeTimer = setInterval(() => {
+        charPos++;
+        typedBodyEl.textContent = item.body.slice(0, charPos);
+        if (charPos >= item.body.length) {
+          clearInterval(typeTimer);
+          typeTimer = null;
+          typedSignEl.style.opacity = "1";
         }
-
-        const LOGICAL_W = 540;
-        const LOGICAL_H = 640;
-
-        let hasStarted = false;
-        let score = 0;
-        let bestScore = Number(localStorage.getItem("spaceShooterBest") || 0);
-        let level = 1;
-        let combo = 1;
-        let comboTimer = 0;
-        let nextBossScore = 180;
-        let isGameOver = false;
-        let isPaused = false;
-        let screenShake = 0;
-        let flashAlpha = 0;
-        let bannerTimer = 0;
-        let bannerText = "";
-        let keys = {};
-        let touchFireHeld = false;
-        let moveVector = { x: 0, y: 0 };
-
-        const startBtnRect = { x: LOGICAL_W / 2 - 105, y: LOGICAL_H / 2 + 24, w: 210, h: 50 };
-
-        const konamiCode = [
-            "ArrowUp", "ArrowUp", "ArrowDown", "ArrowDown",
-            "ArrowLeft", "ArrowRight", "ArrowLeft", "ArrowRight"
-        ];
-        let konamiIndex = 0;
-        let centerTapCount = 0;
-        let centerTapResetTimer = null;
-        let swipeStartX = null;
-        let swipeStartY = null;
-
-        // NO HEART HEALTH SYSTEM: Shield Integrity (0 - 100) + Overdrive Surge (0 - 100)
-        const player = {
-            x: LOGICAL_W / 2 - 20,
-            y: LOGICAL_H - 75,
-            width: 40,
-            height: 40,
-            speed: 6.5,
-            shield: 100,
-            maxShield: 100,
-            regenDelay: 0,
-            overdriveCharge: 0,
-            overdriveActiveTimer: 0,
-            bombs: 2,
-            maxBombs: 4,
-            shootCooldown: 0,
-            tripleShotTimer: 0,
-            explosiveRocketTimer: 0,
-            overchargeTimer: 0,
-            invulnTimer: 0,
-            dashCooldown: 0,
-            dashMaxCooldown: 65,
-            laserCooldown: 0,
-            laserMaxCooldown: 240,
-            laserActiveTimer: 0
-        };
-
-        let bullets = [];
-        let enemyBullets = [];
-        let enemies = [];
-        let mines = [];
-        let powerUps = [];
-        let particles = [];
-        let shockwaves = [];
-        let floatingTexts = [];
-        let stars = [];
-        let boss = null;
-        let enemySpawnTimer = 0;
-        let mineSpawnTimer = 0;
-
-        for (let i = 0; i < 110; i++) {
-            stars.push({
-                x: Math.random() * LOGICAL_W,
-                y: Math.random() * LOGICAL_H,
-                size: Math.random() * 2.2 + 0.5,
-                speed: Math.random() * 2.3 + 0.5
-            });
-        }
-
-        function triggerBanner(text) {
-            bannerText = text;
-            bannerTimer = 115;
-        }
-
-        function addFloatingText(x, y, text, color = "#ffffff") {
-            floatingTexts.push({ x, y, text, color, life: 45, vy: -1.4 });
-        }
-
-        function addOverdriveCharge(amount) {
-            if (player.overdriveActiveTimer > 0) return;
-            player.overdriveCharge = Math.min(100, player.overdriveCharge + amount);
-        }
-
-        function startGame() {
-            if (audioCtx.state === 'suspended') audioCtx.resume();
-            hasStarted = true;
-            triggerBanner("OVERDRIVE & BOSS SURGE READY — NO HEARTS!");
-        }
-
-        function triggerOverdriveSurge() {
-            if (!hasStarted || isGameOver || isPaused) return;
-            if (player.overdriveCharge < 100 && player.overdriveActiveTimer <= 0) return;
-            player.overdriveCharge = 0;
-            player.overdriveActiveTimer = 360;
-            player.shield = Math.min(player.maxShield, player.shield + 45);
-            screenShake = 12;
-            playSound('secret');
-            triggerBanner("OVERDRIVE SURGE ACTIVE!");
-            addFloatingText(player.x + 20, player.y - 12, "OVERDRIVE SURGE!", "#fb7185");
-            updateHUD();
-        }
-
-        function activateSecretOverdrive() {
-            player.shield = player.maxShield;
-            player.bombs = player.maxBombs;
-            player.overchargeTimer = 600;
-            player.overdriveCharge = 100;
-            player.tripleShotTimer = 600;
-            player.explosiveRocketTimer = 600;
-            score += 50;
-            updateHUD();
-            playSound('secret');
-            triggerBanner("SECRET UNLOCKED: APOCALYPSE OVERDRIVE!");
-            addFloatingText(player.x + 20, player.y - 10, "OVERDRIVE!", "#38bdf8");
-        }
-
-        function createExplosion(x, y, color, count = 18, maxRadius = 60) {
-            const actualCount = qualityMax ? count : Math.max(6, Math.floor(count * 0.55));
-            shockwaves.push({ x, y, radius: 6, maxRadius, alpha: 0.9, color });
-            for (let i = 0; i < actualCount; i++) {
-                particles.push({
-                    x, y,
-                    vx: (Math.random() - 0.5) * 8.5,
-                    vy: (Math.random() - 0.5) * 8.5,
-                    life: 25 + Math.random() * 18,
-                    color,
-                    size: Math.random() * 4.5 + 2
-                });
-            }
-        }
-
-        function detonateArea(cx, cy, radius, damageAmount, color = "#ff6600") {
-            createExplosion(cx, cy, color, 26, radius);
-            screenShake = Math.max(screenShake, 14);
-            playSound('explosion');
-
-            for (let i = enemies.length - 1; i >= 0; i--) {
-                const e = enemies[i];
-                const ex = e.x + e.width / 2;
-                const ey = e.y + e.height / 2;
-                if (Math.hypot(ex - cx, ey - cy) <= radius) {
-                    e.hp -= damageAmount;
-                    if (e.hp <= 0) handleEnemyDestroyed(i);
-                }
-            }
-
-            if (boss) {
-                const bx = boss.x + boss.width / 2;
-                const by = boss.y + boss.height / 2;
-                if (Math.hypot(bx - cx, by - cy) <= radius + 55) {
-                    damageBoss(damageAmount * 3);
-                }
-            }
-        }
-
-        function handleEnemyDestroyed(index) {
-            const e = enemies[index];
-            const cx = e.x + e.width / 2;
-            const cy = e.y + e.height / 2;
-
-            playSound('explosion');
-            createExplosion(cx, cy, e.color, 16, 55);
-            addOverdriveCharge(12);
-
-            if (e.type === 'carrier') {
-                for (let k = 0; k < 2; k++) {
-                    enemies.push({
-                        type: 'drone',
-                        x: cx + (k === 0 ? -18 : 18),
-                        y: cy,
-                        width: 22,
-                        height: 22,
-                        hp: 1,
-                        vx: (k === 0 ? -2.2 : 2.2),
-                        vy: 3.4 + level * 0.25,
-                        color: "#f43f5e",
-                        points: 15
-                    });
-                }
-            }
-
-            combo = Math.min(8, combo + 1);
-            comboTimer = 140;
-            const gained = e.points * combo;
-            score += gained;
-            addFloatingText(cx, e.y, `+${gained}${combo > 1 ? ` (x${combo})` : ""}`, "#fde047");
-            spawnPowerUp(e.x, e.y);
-            enemies.splice(index, 1);
-            updateHUD();
-        }
-
-        function triggerNovaBomb() {
-            if (!hasStarted || isGameOver || isPaused || player.bombs <= 0) return;
-            player.bombs--;
-            flashAlpha = 0.85;
-            screenShake = 28;
-            playSound('nuke');
-            triggerBanner("NOVA BOMB DETONATED!");
-
-            shockwaves.push({
-                x: player.x + player.width / 2,
-                y: player.y + player.height / 2,
-                radius: 15,
-                maxRadius: 520,
-                alpha: 1,
-                color: "#ffaa00"
-            });
-
-            enemyBullets = [];
-            for (let i = enemies.length - 1; i >= 0; i--) {
-                const e = enemies[i];
-                createExplosion(e.x + e.width / 2, e.y + e.height / 2, "#ff6600", 14, 55);
-                addOverdriveCharge(8);
-                combo = Math.min(8, combo + 1);
-                comboTimer = 140;
-                score += e.points * combo;
-            }
-            enemies = [];
-
-            for (let i = mines.length - 1; i >= 0; i--) {
-                const m = mines[i];
-                createExplosion(m.x + 15, m.y + 15, "#ff3300", 16, 70);
-            }
-            mines = [];
-
-            if (boss) damageBoss(25);
-            updateHUD();
-        }
-
-        function triggerDash() {
-            if (!hasStarted || isGameOver || isPaused || player.dashCooldown > 0) return;
-            let dx = 0;
-            if (moveVector.x < -0.25 || keys["ArrowLeft"] || keys["KeyA"]) dx = -85;
-            else if (moveVector.x > 0.25 || keys["ArrowRight"] || keys["KeyD"]) dx = 85;
-            else dx = (player.x < LOGICAL_W / 2) ? 65 : -65;
-
-            player.x = Math.max(0, Math.min(LOGICAL_W - player.width, player.x + dx));
-            player.invulnTimer = Math.max(player.invulnTimer, 22);
-            player.dashCooldown = player.dashMaxCooldown;
-            createExplosion(player.x + 20, player.y + 20, "#38bdf8", 10, 40);
-            addFloatingText(player.x + 20, player.y - 8, "DASH", "#38bdf8");
-        }
-
-        function triggerLaser() {
-            if (!hasStarted || isGameOver || isPaused || player.laserCooldown > 0) return;
-            player.laserActiveTimer = 25;
-            player.laserCooldown = player.laserMaxCooldown;
-            screenShake = 8;
-            playSound('laser');
-            triggerBanner("HYPER LASER FIRED!");
-        }
-
-        function togglePause() {
-            if (!hasStarted || isGameOver) return;
-            isPaused = !isPaused;
-            lastFrameTime = performance.now();
-        }
-
-        window.addEventListener("keydown", (e) => {
-            if (["Space", "ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight"].includes(e.code)) {
-                e.preventDefault();
-            }
-            keys[e.code] = true;
-
-            if (!hasStarted && (e.code === "Space" || e.code === "Enter")) {
-                startGame();
-                return;
-            }
-
-            if (e.code === konamiCode[konamiIndex]) {
-                konamiIndex++;
-                if (konamiIndex === konamiCode.length) {
-                    activateSecretOverdrive();
-                    konamiIndex = 0;
-                }
-            } else {
-                konamiIndex = (e.code === konamiCode[0]) ? 1 : 0;
-            }
-
-            if (e.code === "KeyQ") triggerOverdriveSurge();
-            if (e.code === "KeyB") triggerNovaBomb();
-            if (e.code === "ShiftLeft" || e.code === "ShiftRight") triggerDash();
-            if (e.code === "KeyX") triggerLaser();
-            if (e.code === "KeyP") togglePause();
-            if (e.code === "KeyR" && isGameOver) resetGame();
-        });
-        window.addEventListener("keyup", (e) => keys[e.code] = false);
-
-        const movePad = document.getElementById("movePad");
-        const stickKnob = document.getElementById("stickKnob");
-        let activeStickTouchId = null;
-
-        function updateStick(clientX, clientY) {
-            const rect = movePad.getBoundingClientRect();
-            const cx = rect.left + rect.width / 2;
-            const cy = rect.top + rect.height / 2;
-            const maxRadius = rect.width * 0.36;
-
-            let dx = clientX - cx;
-            let dy = clientY - cy;
-            const dist = Math.hypot(dx, dy);
-            if (dist > maxRadius) {
-                dx = (dx / dist) * maxRadius;
-                dy = (dy / dist) * maxRadius;
-            }
-            stickKnob.style.transform = `translate(${dx}px, ${dy}px)`;
-            moveVector.x = dx / maxRadius;
-            moveVector.y = dy / maxRadius;
-        }
-
-        function resetStick() {
-            activeStickTouchId = null;
-            moveVector.x = 0;
-            moveVector.y = 0;
-            stickKnob.style.transform = "translate(0px, 0px)";
-        }
-
-        movePad.addEventListener("touchstart", (e) => {
-            e.preventDefault();
-            if (!hasStarted) { startGame(); return; }
-            const t = e.changedTouches[0];
-            activeStickTouchId = t.identifier;
-            updateStick(t.clientX, t.clientY);
-        }, { passive: false });
-
-        movePad.addEventListener("touchmove", (e) => {
-            e.preventDefault();
-            for (const t of e.changedTouches) {
-                if (t.identifier === activeStickTouchId) updateStick(t.clientX, t.clientY);
-            }
-        }, { passive: false });
-
-        movePad.addEventListener("touchend", resetStick);
-        movePad.addEventListener("touchcancel", resetStick);
-
-        const btnFire = document.getElementById("btnFire");
-        btnFire.addEventListener("touchstart", (e) => {
-            e.preventDefault();
-            btnFire.classList.add("is-pressed");
-            if (!hasStarted) { startGame(); return; }
-            touchFireHeld = true;
-        }, { passive: false });
-        btnFire.addEventListener("touchend", () => { touchFireHeld = false; btnFire.classList.remove("is-pressed"); });
-        btnFire.addEventListener("touchcancel", () => { touchFireHeld = false; btnFire.classList.remove("is-pressed"); });
-        btnFire.addEventListener("mousedown", () => {
-            if (!hasStarted) { startGame(); return; }
-            touchFireHeld = true;
-        });
-        window.addEventListener("mouseup", () => touchFireHeld = false);
-
-        document.getElementById("btnOvr").addEventListener("click", triggerOverdriveSurge);
-        document.getElementById("btnBomb").addEventListener("click", triggerNovaBomb);
-        document.getElementById("btnDash").addEventListener("click", triggerDash);
-        document.getElementById("btnLaser").addEventListener("click", triggerLaser);
-        document.getElementById("btnPause").addEventListener("click", togglePause);
-
-        canvas.addEventListener("click", () => {
-            if (!hasStarted) { startGame(); return; }
-            if (isGameOver) { resetGame(); }
-        });
-
-        canvas.addEventListener("touchstart", (e) => {
-            e.preventDefault();
-            if (!hasStarted) { startGame(); return; }
-            if (isGameOver) { resetGame(); return; }
-
-            const t = e.changedTouches[0];
-            const rect = canvas.getBoundingClientRect();
-            const relX = (t.clientX - rect.left) / rect.width;
-            const relY = (t.clientY - rect.top) / rect.height;
-
-            swipeStartX = t.clientX;
-            swipeStartY = t.clientY;
-
-            if (relX > 0.25 && relX < 0.75 && relY > 0.25 && relY < 0.75) {
-                centerTapCount++;
-                clearTimeout(centerTapResetTimer);
-                centerTapResetTimer = setTimeout(() => { centerTapCount = 0; }, 1400);
-            }
-        }, { passive: false });
-
-        canvas.addEventListener("touchend", (e) => {
-            if (swipeStartX === null) return;
-            const t = e.changedTouches[0];
-            const dx = t.clientX - swipeStartX;
-            const dy = Math.abs(t.clientY - swipeStartY);
-            if (centerTapCount >= 3 && dx > 55 && dy < 45) {
-                centerTapCount = 0;
-                activateSecretOverdrive();
-            }
-            swipeStartX = null;
-            swipeStartY = null;
-        });
-
-        function updateHUD() {
-            if (score > bestScore) {
-                bestScore = score;
-                localStorage.setItem("spaceShooterBest", String(bestScore));
-            }
-            scoreEl.innerText = score;
-            comboEl.innerText = `x${combo}`;
-            levelEl.innerText = level;
-            bombsEl.innerText = "💣".repeat(Math.max(0, player.bombs));
-
-            const pct = Math.max(0, Math.min(100, Math.round((player.shield / player.maxShield) * 100)));
-            shieldBarFill.style.width = `${pct}%`;
-            shieldPctText.innerText = `${pct}%`;
-            if (pct <= 25) {
-                shieldBarFill.style.background = "linear-gradient(90deg, #dc2626, #ff3366)";
-            } else {
-                shieldBarFill.style.background = "linear-gradient(90deg, #0284c7, #38bdf8, #00ffcc)";
-            }
-
-            if (player.overdriveActiveTimer > 0) {
-                const activePct = Math.round((player.overdriveActiveTimer / 360) * 100);
-                cdOvrFill.style.width = `${activePct}%`;
-                cdOvrText.innerText = "ACT";
-            } else {
-                const ovrVal = Math.round(player.overdriveCharge);
-                cdOvrFill.style.width = `${ovrVal}%`;
-                cdOvrText.innerText = ovrVal >= 100 ? "RDY!" : `${ovrVal}%`;
-            }
-
-            const dashPct = Math.max(0, Math.min(100, (1 - player.dashCooldown / player.dashMaxCooldown) * 100));
-            cdDashFill.style.width = `${dashPct}%`;
-            cdDashText.innerText = player.dashCooldown > 0 ? `${(player.dashCooldown / 60).toFixed(1)}s` : "RDY";
-
-            const laserPct = Math.max(0, Math.min(100, (1 - player.laserCooldown / player.laserMaxCooldown) * 100));
-            cdLaserFill.style.width = `${laserPct}%`;
-            cdLaserText.innerText = player.laserCooldown > 0 ? `${(player.laserCooldown / 60).toFixed(1)}s` : "RDY";
-
-            const bombPct = (player.bombs / player.maxBombs) * 100;
-            cdBombFill.style.width = `${bombPct}%`;
-            cdBombText.innerText = `${player.bombs}/${player.maxBombs}`;
-        }
-
-        function isColliding(r1, r2) {
-            return r1.x < r2.x + r2.width && r1.x + r1.width > r2.x &&
-                   r1.y < r2.y + r2.height && r1.y + r1.height > r2.y;
-        }
-
-        function damagePlayer(amount = 34) {
-            if (player.overchargeTimer > 0 || player.overdriveActiveTimer > 0 || player.invulnTimer > 0) return;
-
-            player.shield = Math.max(0, player.shield - amount);
-            player.regenDelay = 180;
-            combo = 1;
-            player.invulnTimer = 45;
-            screenShake = 14;
-            playSound('hit');
-            createExplosion(player.x + 20, player.y + 20, "#38bdf8", 22, 65);
-            addFloatingText(player.x + 20, player.y - 10, `-${amount} SHD`, "#38bdf8");
-            updateHUD();
-
-            if (player.shield <= 0) {
-                isGameOver = true;
-                playSound('explosion');
-                createExplosion(player.x + 20, player.y + 20, "#ff3366", 45, 130);
-            }
-        }
-
-        function damageBoss(amount) {
-            if (!boss) return;
-            boss.hp -= amount;
-            addOverdriveCharge(amount * 0.8);
-            createExplosion(boss.x + Math.random() * boss.width, boss.y + boss.height, "#ffaa00", 5, 45);
-            if (boss.hp <= 0) {
-                playSound('nuke');
-                flashAlpha = 0.65;
-                screenShake = 26;
-                createExplosion(boss.x + boss.width / 2, boss.y + boss.height / 2, "#ff3366", 65, 180);
-                const bossPts = 120 * combo;
-                score += bossPts;
-                addFloatingText(boss.x + boss.width / 2, boss.y + 30, `BOSS DOWN +${bossPts}`, "#00ff88");
-                level++;
-                if (player.bombs < player.maxBombs) player.bombs++;
-                nextBossScore = score + 220;
-                boss = null;
-                updateHUD();
-            }
-        }
-
-        function shootPlayer() {
-            playSound('shoot');
-            const centerX = player.x + player.width / 2 - 3;
-            const explosive = player.explosiveRocketTimer > 0;
-            const isOvr = player.overdriveActiveTimer > 0;
-            const bColor = isOvr ? "#fb7185" : (explosive ? "#ff6600" : "#ffff00");
-            const bWidth = explosive || isOvr ? 8 : 6;
-
-            bullets.push({ x: centerX, y: player.y, width: bWidth, height: 16, vx: 0, vy: -10, color: bColor, explosive });
-
-            if (player.tripleShotTimer > 0 || isOvr) {
-                bullets.push({ x: centerX - 11, y: player.y + 5, width: bWidth, height: 16, vx: -1.8, vy: -9.5, color: isOvr ? "#fde047" : (explosive ? "#ff8800" : "#00ffff"), explosive });
-                bullets.push({ x: centerX + 11, y: player.y + 5, width: bWidth, height: 16, vx: 1.8, vy: -9.5, color: isOvr ? "#fde047" : (explosive ? "#ff8800" : "#00ffff"), explosive });
-            }
-        }
-
-        function spawnEnemy() {
-            const roll = Math.random();
-            if (roll < 0.16) {
-                enemies.push({
-                    type: 'sniper', x: Math.random() * (LOGICAL_W - 34), y: -34,
-                    width: 34, height: 34, hp: 2, maxHp: 2, vx: 0,
-                    vy: 1.7 + level * 0.15, targetY: 95 + Math.random() * 110,
-                    aimTimer: 0, color: "#22d3ee", points: 35
-                });
-            } else if (roll < 0.30 && level >= 2) {
-                enemies.push({
-                    type: 'carrier', x: Math.random() * (LOGICAL_W - 48), y: -48,
-                    width: 48, height: 44, hp: 4, maxHp: 4,
-                    vx: (Math.random() < 0.5 ? -1.4 : 1.4), vy: 1.3 + level * 0.15,
-                    color: "#ec4899", points: 45
-                });
-            } else if (roll < 0.52) {
-                enemies.push({
-                    type: 'interceptor', x: Math.random() * (LOGICAL_W - 30), y: -30,
-                    width: 30, height: 30, hp: 1, maxHp: 1,
-                    vx: (Math.random() < 0.5 ? -2.8 : 2.8), vy: 3.4 + level * 0.25,
-                    color: "#f59e0b", points: 20
-                });
-            } else if (roll < 0.72) {
-                enemies.push({
-                    type: 'dreadnought', x: Math.random() * (LOGICAL_W - 44), y: -44,
-                    width: 44, height: 44, hp: 3, maxHp: 3, vx: 0,
-                    vy: 1.45 + level * 0.18, color: "#a855f7", points: 30
-                });
-            } else {
-                enemies.push({
-                    type: 'basic', x: Math.random() * (LOGICAL_W - 34), y: -34,
-                    width: 34, height: 34, hp: 1, maxHp: 1, vx: 0,
-                    vy: 2.3 + level * 0.25, color: "#ff3366", points: 10
-                });
-            }
-        }
-
-        function spawnVolatileMine() {
-            mines.push({
-                x: Math.random() * (LOGICAL_W - 32), y: -32,
-                width: 32, height: 32, vy: 1.8 + Math.random() * 1.1, pulse: 0
-            });
-        }
-
-        function spawnBoss() {
-            boss = {
-                x: LOGICAL_W / 2 - 70, y: -100,
-                width: 140, height: 75,
-                hp: 40 + (level * 15), maxHp: 40 + (level * 15),
-                vx: 2.5 + level * 0.25, shootTimer: 0
-            };
-            triggerBanner(`BOSS SURGE: LEVEL ${level} DREAD-CORE!`);
-        }
-
-        function spawnPowerUp(x, y) {
-            if (Math.random() > 0.24) return;
-            const types = ['W', 'S', 'E', 'B'];
-            const chosen = types[Math.floor(Math.random() * types.length)];
-            const colors = { 'W': '#00ffff', 'S': '#38bdf8', 'E': '#ff6600', 'B': '#ff3366' };
-            powerUps.push({ x, y, width: 24, height: 24, type: chosen, color: colors[chosen], vy: 2.5 });
-        }
-
-        function resetGame() {
-            score = 0; level = 1; combo = 1; comboTimer = 0; nextBossScore = 180;
-            isGameOver = false; isPaused = false; bannerTimer = 0; flashAlpha = 0;
-            player.x = LOGICAL_W / 2 - 20;
-            player.y = LOGICAL_H - 75;
-            player.shield = player.maxShield;
-            player.regenDelay = 0;
-            player.overdriveCharge = 0;
-            player.overdriveActiveTimer = 0;
-            player.bombs = 2;
-            player.tripleShotTimer = 0;
-            player.explosiveRocketTimer = 0;
-            player.overchargeTimer = 0;
-            player.invulnTimer = 0;
-            player.dashCooldown = 0;
-            player.laserCooldown = 0;
-            player.laserActiveTimer = 0;
-            bullets = []; enemyBullets = []; enemies = []; mines = []; powerUps = []; particles = []; shockwaves = []; floatingTexts = [];
-            boss = null;
-            updateHUD();
-        }
-
-        function update(dt) {
-            if (!hasStarted || isGameOver || isPaused) return;
-            if (screenShake > 0) screenShake = Math.max(0, screenShake - dt);
-            if (flashAlpha > 0) flashAlpha = Math.max(0, flashAlpha - 0.04 * dt);
-            if (bannerTimer > 0) bannerTimer = Math.max(0, bannerTimer - dt);
-
-            let hudDirty = false;
-            if (player.regenDelay > 0) {
-                player.regenDelay = Math.max(0, player.regenDelay - dt);
-            } else if (player.shield < player.maxShield) {
-                player.shield = Math.min(player.maxShield, player.shield + 0.16 * dt);
-                hudDirty = true;
-            }
-
-            if (player.overdriveActiveTimer > 0) {
-                player.overdriveActiveTimer = Math.max(0, player.overdriveActiveTimer - dt);
-                hudDirty = true;
-            }
-            if (player.dashCooldown > 0) { player.dashCooldown = Math.max(0, player.dashCooldown - dt); hudDirty = true; }
-            if (player.laserCooldown > 0) { player.laserCooldown = Math.max(0, player.laserCooldown - dt); hudDirty = true; }
-            if (hudDirty) updateHUD();
-
-            if (comboTimer > 0) {
-                comboTimer = Math.max(0, comboTimer - dt);
-                if (comboTimer === 0 && combo > 1) {
-                    combo = 1;
-                    updateHUD();
-                }
-            }
-
-            stars.forEach(s => {
-                s.y += (s.speed + (boss ? 1.5 : 0)) * dt;
-                if (s.y > LOGICAL_H) { s.y = 0; s.x = Math.random() * LOGICAL_W; }
-            });
-
-            let vx = moveVector.x;
-            let vy = moveVector.y;
-            if (keys["ArrowLeft"] || keys["KeyA"]) vx -= 1;
-            if (keys["ArrowRight"] || keys["KeyD"]) vx += 1;
-            if (keys["ArrowUp"] || keys["KeyW"]) vy -= 1;
-            if (keys["ArrowDown"] || keys["KeyS"]) vy += 1;
-
-            const mag = Math.hypot(vx, vy);
-            if (mag > 1) { vx /= mag; vy /= mag; }
-
-            player.x += vx * player.speed * dt;
-            player.y += vy * player.speed * dt;
-            player.x = Math.max(0, Math.min(LOGICAL_W - player.width, player.x));
-            player.y = Math.max(LOGICAL_H / 2, Math.min(LOGICAL_H - player.height - 10, player.y));
-
-            if (player.shootCooldown > 0) player.shootCooldown = Math.max(0, player.shootCooldown - dt);
-            if (player.tripleShotTimer > 0) player.tripleShotTimer = Math.max(0, player.tripleShotTimer - dt);
-            if (player.explosiveRocketTimer > 0) player.explosiveRocketTimer = Math.max(0, player.explosiveRocketTimer - dt);
-            if (player.overchargeTimer > 0) player.overchargeTimer = Math.max(0, player.overchargeTimer - dt);
-            if (player.invulnTimer > 0) player.invulnTimer = Math.max(0, player.invulnTimer - dt);
-            if (player.laserActiveTimer > 0) player.laserActiveTimer = Math.max(0, player.laserActiveTimer - dt);
-
-            const fireInterval = player.overdriveActiveTimer > 0 ? 6 : 11;
-            if ((keys["Space"] || touchFireHeld) && player.shootCooldown <= 0) {
-                shootPlayer();
-                player.shootCooldown = fireInterval;
-            }
-
-            if (player.laserActiveTimer > 0) {
-                const beamRect = { x: player.x + player.width / 2 - 12, y: 0, width: 24, height: player.y };
-                for (let i = enemies.length - 1; i >= 0; i--) {
-                    if (isColliding(beamRect, enemies[i])) {
-                        enemies[i].hp -= 0.6 * dt;
-                        if (enemies[i].hp <= 0) handleEnemyDestroyed(i);
-                    }
-                }
-                if (boss && isColliding(beamRect, boss)) damageBoss(1.2 * dt);
-            }
-
-            for (let i = bullets.length - 1; i >= 0; i--) {
-                bullets[i].x += bullets[i].vx * dt;
-                bullets[i].y += bullets[i].vy * dt;
-                if (bullets[i].y < -20) bullets.splice(i, 1);
-            }
-
-            for (let i = enemyBullets.length - 1; i >= 0; i--) {
-                let eb = enemyBullets[i];
-                eb.x += eb.vx * dt;
-                eb.y += eb.vy * dt;
-                if (isColliding(eb, player)) {
-                    enemyBullets.splice(i, 1);
-                    damagePlayer(25);
-                    continue;
-                }
-                if (eb.y > LOGICAL_H || eb.x < -20 || eb.x > LOGICAL_W + 20) enemyBullets.splice(i, 1);
-            }
-
-            mineSpawnTimer += dt;
-            if (mineSpawnTimer > 190) {
-                spawnVolatileMine();
-                mineSpawnTimer = 0;
-            }
-
-            for (let i = mines.length - 1; i >= 0; i--) {
-                let m = mines[i];
-                m.y += m.vy * dt;
-                m.pulse += 0.15 * dt;
-
-                if (isColliding(player, m)) {
-                    mines.splice(i, 1);
-                    detonateArea(m.x + 16, m.y + 16, 115, 2, "#ff3300");
-                    damagePlayer(35);
-                    continue;
-                }
-
-                for (let j = bullets.length - 1; j >= 0; j--) {
-                    if (isColliding(bullets[j], m)) {
-                        bullets.splice(j, 1);
-                        mines.splice(i, 1);
-                        detonateArea(m.x + 16, m.y + 16, 130, 3, "#ff5500");
-                        break;
-                    }
-                }
-                if (mines[i] && mines[i].y > LOGICAL_H) mines.splice(i, 1);
-            }
-
-            if (!boss && score >= nextBossScore) spawnBoss();
-
-            if (boss) {
-                if (boss.y < 40) boss.y += 1.5 * dt;
-                else {
-                    boss.x += boss.vx * dt;
-                    if (boss.x <= 10 || boss.x + boss.width >= LOGICAL_W - 10) boss.vx *= -1;
-                }
-
-                boss.shootTimer += dt;
-                const bossRate = Math.max(30, 56 - level * 3);
-                if (boss.shootTimer > bossRate) {
-                    const bx = boss.x + boss.width / 2 - 4;
-                    const by = boss.y + boss.height;
-                    enemyBullets.push({ x: bx, y: by, width: 8, height: 14, vx: 0, vy: 5.2, color: "#ff4444" });
-                    enemyBullets.push({ x: bx - 25, y: by, width: 8, height: 14, vx: -1.6, vy: 4.7, color: "#ff4444" });
-                    enemyBullets.push({ x: bx + 25, y: by, width: 8, height: 14, vx: 1.6, vy: 4.7, color: "#ff4444" });
-                    if (level >= 2) {
-                        enemyBullets.push({ x: bx - 45, y: by, width: 8, height: 14, vx: -2.8, vy: 4.4, color: "#fb7185" });
-                        enemyBullets.push({ x: bx + 45, y: by, width: 8, height: 14, vx: 2.8, vy: 4.4, color: "#fb7185" });
-                    }
-                    boss.shootTimer = 0;
-                }
-
-                for (let j = bullets.length - 1; j >= 0; j--) {
-                    const b = bullets[j];
-                    if (isColliding(b, boss)) {
-                        bullets.splice(j, 1);
-                        if (b.explosive) detonateArea(b.x, b.y, 85, 2, "#ff6600");
-                        else damageBoss(1);
-                        break;
-                    }
-                }
-            } else {
-                enemySpawnTimer += dt;
-                let spawnRate = Math.max(20, 48 - level * 3);
-                if (enemySpawnTimer > spawnRate) {
-                    spawnEnemy();
-                    enemySpawnTimer = 0;
-                }
-            }
-
-            for (let i = enemies.length - 1; i >= 0; i--) {
-                let e = enemies[i];
-
-                if (e.type === 'sniper') {
-                    if (e.y < e.targetY) {
-                        e.y += e.vy * dt;
-                    } else {
-                        e.aimTimer += dt;
-                        if (e.aimTimer >= 65) {
-                            const ex = e.x + e.width / 2;
-                            const ey = e.y + e.height / 2;
-                            const px = player.x + player.width / 2;
-                            const py = player.y + player.height / 2;
-                            const angle = Math.atan2(py - ey, px - ex);
-                            enemyBullets.push({
-                                x: ex - 4, y: ey - 4, width: 8, height: 8,
-                                vx: Math.cos(angle) * 7.5, vy: Math.sin(angle) * 7.5,
-                                color: "#22d3ee"
-                            });
-                            playSound('sniper');
-                            e.aimTimer = 0;
-                            e.targetY = Math.min(260, e.targetY + 35);
-                        }
-                    }
-                } else {
-                    e.x += e.vx * dt;
-                    e.y += e.vy * dt;
-                    if (e.x <= 0 || e.x + e.width >= LOGICAL_W) e.vx *= -1;
-                }
-
-                if (isColliding(player, e)) {
-                    enemies.splice(i, 1);
-                    damagePlayer(30);
-                    continue;
-                }
-
-                for (let j = bullets.length - 1; j >= 0; j--) {
-                    const b = bullets[j];
-                    if (isColliding(b, e)) {
-                        bullets.splice(j, 1);
-                        if (b.explosive) detonateArea(b.x, b.y, 90, 2, "#ff6600");
-                        else {
-                            e.hp--;
-                            if (e.hp <= 0) handleEnemyDestroyed(i);
-                        }
-                        break;
-                    }
-                }
-                if (enemies[i] && enemies[i].y > LOGICAL_H) enemies.splice(i, 1);
-            }
-
-            for (let i = powerUps.length - 1; i >= 0; i--) {
-                let p = powerUps[i];
-                p.y += p.vy * dt;
-                if (isColliding(player, p)) {
-                    playSound('powerup');
-                    if (p.type === 'W') { player.tripleShotTimer = 450; addFloatingText(p.x, p.y, "TRIPLE SHOT", "#00ffff"); }
-                    if (p.type === 'S') {
-                        player.shield = player.maxShield;
-                        player.overchargeTimer = 360;
-                        addFloatingText(p.x, p.y, "SHIELD 100%", "#38bdf8");
-                    }
-                    if (p.type === 'E') { player.explosiveRocketTimer = 450; addFloatingText(p.x, p.y, "SPLASH ROCKET", "#ff6600"); }
-                    if (p.type === 'B' && player.bombs < player.maxBombs) { player.bombs++; addFloatingText(p.x, p.y, "+1 NOVA", "#ff3366"); }
-                    score += 15;
-                    updateHUD();
-                    powerUps.splice(i, 1);
-                    continue;
-                }
-                if (p.y > LOGICAL_H) powerUps.splice(i, 1);
-            }
-
-            for (let i = particles.length - 1; i >= 0; i--) {
-                let pt = particles[i];
-                pt.x += pt.vx * dt;
-                pt.y += pt.vy * dt;
-                pt.life -= dt;
-                if (pt.life <= 0) particles.splice(i, 1);
-            }
-
-            for (let i = shockwaves.length - 1; i >= 0; i--) {
-                let sw = shockwaves[i];
-                sw.radius += (sw.maxRadius - sw.radius) * Math.min(1, 0.18 * dt);
-                sw.alpha -= 0.045 * dt;
-                if (sw.alpha <= 0) shockwaves.splice(i, 1);
-            }
-
-            for (let i = floatingTexts.length - 1; i >= 0; i--) {
-                let ft = floatingTexts[i];
-                ft.y += ft.vy * dt;
-                ft.life -= dt;
-                if (ft.life <= 0) floatingTexts.splice(i, 1);
-            }
-        }
-
-        function drawEnemyShip(e) {
-            const cx = e.x + e.width / 2;
-            const cy = e.y + e.height / 2;
-
-            if (e.type === 'sniper' && e.aimTimer > 25) {
-                ctx.save();
-                ctx.strokeStyle = e.aimTimer > 50 ? "rgba(244, 63, 94, 0.82)" : "rgba(34, 211, 238, 0.35)";
-                ctx.setLineDash([6, 6]);
-                ctx.lineWidth = 1.6;
-                ctx.beginPath();
-                ctx.moveTo(cx, cy);
-                ctx.lineTo(player.x + player.width / 2, player.y + player.height / 2);
-                ctx.stroke();
-                ctx.restore();
-            }
-
-            ctx.fillStyle = e.color;
-            if (e.type === 'interceptor' || e.type === 'drone') {
-                ctx.beginPath();
-                ctx.moveTo(cx, e.y + e.height);
-                ctx.lineTo(e.x, e.y);
-                ctx.lineTo(e.x + e.width, e.y);
-                ctx.closePath();
-                ctx.fill();
-            } else if (e.type === 'sniper') {
-                ctx.beginPath();
-                ctx.moveTo(cx, e.y);
-                ctx.lineTo(e.x + e.width, cy);
-                ctx.lineTo(cx, e.y + e.height);
-                ctx.lineTo(e.x, cy);
-                ctx.closePath();
-                ctx.fill();
-            } else {
-                ctx.fillRect(e.x, e.y, e.width, e.height);
-                ctx.strokeStyle = "#ffffff55";
-                ctx.strokeRect(e.x, e.y, e.width, e.height);
-            }
-
-            if (e.maxHp > 1 && e.hp < e.maxHp) {
-                ctx.fillStyle = "#1e293b";
-                ctx.fillRect(e.x, e.y - 7, e.width, 4);
-                ctx.fillStyle = "#22c55e";
-                ctx.fillRect(e.x, e.y - 7, e.width * Math.max(0, e.hp / e.maxHp), 4);
-            }
-        }
-
-        function draw() {
-            ctx.save();
-            if (screenShake > 0) {
-                ctx.translate((Math.random() - 0.5) * screenShake, (Math.random() - 0.5) * screenShake);
-            }
-
-            ctx.fillStyle = "#04070e";
-            ctx.fillRect(0, 0, LOGICAL_W, LOGICAL_H);
-
-            if (qualityMax) {
-                const neb1 = ctx.createRadialGradient(130, 160, 15, 130, 160, 230);
-                neb1.addColorStop(0, "rgba(56, 189, 248, 0.08)");
-                neb1.addColorStop(1, "rgba(0, 0, 0, 0)");
-                ctx.fillStyle = neb1;
-                ctx.fillRect(0, 0, LOGICAL_W, LOGICAL_H);
-
-                const neb2 = ctx.createRadialGradient(420, 440, 20, 420, 440, 250);
-                neb2.addColorStop(0, "rgba(244, 63, 94, 0.07)");
-                neb2.addColorStop(1, "rgba(0, 0, 0, 0)");
-                ctx.fillStyle = neb2;
-                ctx.fillRect(0, 0, LOGICAL_W, LOGICAL_H);
-            }
-
-            const starCount = qualityMax ? stars.length : Math.floor(stars.length * 0.55);
-            ctx.fillStyle = "#ffffff";
-            for (let i = 0; i < starCount; i++) {
-                const s = stars[i];
-                ctx.globalAlpha = Math.min(1, s.size / 2.4);
-                ctx.fillRect(s.x, s.y, s.size, s.size);
-            }
-            ctx.globalAlpha = 1;
-
-            shockwaves.forEach(sw => {
-                ctx.save();
-                ctx.strokeStyle = sw.color;
-                ctx.globalAlpha = Math.max(0, sw.alpha);
-                ctx.lineWidth = qualityMax ? 4.5 : 3;
-                ctx.beginPath();
-                ctx.arc(sw.x, sw.y, sw.radius, 0, Math.PI * 2);
-                ctx.stroke();
-                ctx.restore();
-            });
-
-            if (player.laserActiveTimer > 0) {
-                ctx.fillStyle = "rgba(56, 189, 248, 0.35)";
-                ctx.fillRect(player.x + player.width / 2 - 16, 0, 32, player.y);
-                ctx.fillStyle = "#e0f2fe";
-                ctx.fillRect(player.x + player.width / 2 - 6, 0, 12, player.y);
-            }
-
-            if (player.invulnTimer % 6 < 3 && player.shield > 0) {
-                ctx.save();
-                if (qualityMax) {
-                    ctx.shadowColor = player.overdriveActiveTimer > 0 ? "#fb7185" : (player.explosiveRocketTimer > 0 ? "#ff8800" : "#00ffcc");
-                    ctx.shadowBlur = 14;
-                }
-                ctx.fillStyle = player.overdriveActiveTimer > 0 ? "#fb7185" : (player.explosiveRocketTimer > 0 ? "#ff8800" : "#00ffcc");
-                ctx.beginPath();
-                ctx.moveTo(player.x + player.width / 2, player.y);
-                ctx.lineTo(player.x, player.y + player.height);
-                ctx.lineTo(player.x + player.width / 2, player.y + player.height - 10);
-                ctx.lineTo(player.x + player.width, player.y + player.height);
-                ctx.closePath();
-                ctx.fill();
-
-                ctx.fillStyle = "#ffaa00";
-                ctx.fillRect(player.x + player.width / 2 - 4, player.y + player.height - 6, 8, Math.random() * 11 + 5);
-                ctx.restore();
-            }
-
-            if (player.shield > 0 && !isGameOver) {
-                ctx.save();
-                ctx.strokeStyle = (player.overchargeTimer > 0 || player.overdriveActiveTimer > 0) ? "#00ffcc" : "rgba(56, 189, 248, 0.65)";
-                ctx.lineWidth = (player.overchargeTimer > 0 || player.overdriveActiveTimer > 0) ? 3 : 2;
-                const arcRatio = Math.max(0.08, player.shield / player.maxShield);
-                ctx.beginPath();
-                ctx.arc(
-                    player.x + player.width / 2,
-                    player.y + player.height / 2,
-                    31,
-                    -Math.PI / 2,
-                    -Math.PI / 2 + Math.PI * 2 * arcRatio
-                );
-                ctx.stroke();
-                ctx.restore();
-            }
-
-            bullets.forEach(b => {
-                ctx.fillStyle = b.color;
-                ctx.fillRect(b.x, b.y, b.width, b.height);
-            });
-
-            enemyBullets.forEach(eb => {
-                ctx.fillStyle = eb.color || "#ff4444";
-                ctx.beginPath();
-                ctx.arc(eb.x + eb.width / 2, eb.y + eb.height / 2, 5, 0, Math.PI * 2);
-                ctx.fill();
-            });
-
-            mines.forEach(m => {
-                const cx = m.x + 16;
-                const cy = m.y + 16;
-                const glow = 14 + Math.sin(m.pulse) * 3;
-                ctx.fillStyle = "rgba(255, 51, 0, 0.25)";
-                ctx.beginPath();
-                ctx.arc(cx, cy, glow + 5, 0, Math.PI * 2);
-                ctx.fill();
-
-                ctx.fillStyle = "#ff2200";
-                ctx.beginPath();
-                ctx.arc(cx, cy, 13, 0, Math.PI * 2);
-                ctx.fill();
-                ctx.strokeStyle = "#ffcc00";
-                ctx.lineWidth = 2;
-                ctx.stroke();
-
-                ctx.fillStyle = "#fff";
-                ctx.font = "bold 12px Arial";
-                ctx.textAlign = "center";
-                ctx.fillText("!", cx, cy + 4);
-            });
-
-            enemies.forEach(drawEnemyShip);
-
-            if (boss) {
-                ctx.fillStyle = "#d90429";
-                ctx.fillRect(boss.x, boss.y, boss.width, boss.height);
-                ctx.strokeStyle = "#ffbe0b";
-                ctx.lineWidth = 3;
-                ctx.strokeRect(boss.x, boss.y, boss.width, boss.height);
-
-                ctx.fillStyle = "#333";
-                ctx.fillRect(boss.x, boss.y - 14, boss.width, 8);
-                ctx.fillStyle = "#00ff88";
-                ctx.fillRect(boss.x, boss.y - 14, boss.width * Math.max(0, boss.hp / boss.maxHp), 8);
-            }
-
-            powerUps.forEach(p => {
-                ctx.fillStyle = p.color;
-                ctx.beginPath();
-                ctx.arc(p.x + 12, p.y + 12, 12, 0, Math.PI * 2);
-                ctx.fill();
-                ctx.fillStyle = "#000";
-                ctx.font = "bold 14px Arial";
-                ctx.textAlign = "center";
-                ctx.fillText(p.type, p.x + 12, p.y + 17);
-            });
-
-            particles.forEach(pt => {
-                ctx.fillStyle = pt.color;
-                ctx.globalAlpha = Math.max(0, pt.life / 43);
-                ctx.fillRect(pt.x, pt.y, pt.size, pt.size);
-            });
-            ctx.globalAlpha = 1;
-
-            floatingTexts.forEach(ft => {
-                ctx.save();
-                ctx.globalAlpha = Math.max(0, ft.life / 45);
-                ctx.fillStyle = ft.color;
-                ctx.font = "bold 13px Arial";
-                ctx.textAlign = "center";
-                ctx.fillText(ft.text, ft.x, ft.y);
-                ctx.restore();
-            });
-
-            ctx.restore();
-
-            if (qualityMax && (boss || bannerTimer > 0)) {
-                ctx.fillStyle = "rgba(0, 0, 0, 0.55)";
-                ctx.fillRect(0, 0, LOGICAL_W, 24);
-                ctx.fillRect(0, LOGICAL_H - 24, LOGICAL_W, 24);
-            }
-
-            if (flashAlpha > 0) {
-                ctx.fillStyle = `rgba(255, 220, 150, ${flashAlpha})`;
-                ctx.fillRect(0, 0, LOGICAL_W, LOGICAL_H);
-            }
-
-            if (bannerTimer > 0) {
-                ctx.fillStyle = "rgba(10, 16, 30, 0.88)";
-                ctx.fillRect(36, 84, LOGICAL_W - 72, 36);
-                ctx.strokeStyle = "#fb7185";
-                ctx.lineWidth = 1.5;
-                ctx.strokeRect(36, 84, LOGICAL_W - 72, 36);
-                ctx.fillStyle = "#f8fafc";
-                ctx.font = "bold 12px Arial";
-                ctx.textAlign = "center";
-                ctx.fillText(bannerText, LOGICAL_W / 2, 107);
-            }
-
-            if (!hasStarted) {
-                ctx.fillStyle = "rgba(4, 7, 14, 0.84)";
-                ctx.fillRect(0, 0, LOGICAL_W, LOGICAL_H);
-                ctx.fillStyle = "#38bdf8";
-                ctx.font = "bold 30px Arial";
-                ctx.textAlign = "center";
-                ctx.fillText("SPACE SHOOTER 7.0", LOGICAL_W / 2, LOGICAL_H / 2 - 58);
-                ctx.fillStyle = "#cbd5e1";
-                ctx.font = "13px Arial";
-                ctx.fillText("Overdrive Surge • Boss Escalation • No Hearts", LOGICAL_W / 2, LOGICAL_H / 2 - 22);
-
-                ctx.fillStyle = "#0369a1";
-                ctx.fillRect(startBtnRect.x, startBtnRect.y + 5, startBtnRect.w, startBtnRect.h);
-                ctx.fillStyle = "#38bdf8";
-                ctx.fillRect(startBtnRect.x, startBtnRect.y, startBtnRect.w, startBtnRect.h);
-                ctx.fillStyle = "#04070e";
-                ctx.font = "bold 15px Arial";
-                ctx.fillText("START MISSION", LOGICAL_W / 2, startBtnRect.y + 31);
-            }
-
-            if (isPaused) {
-                ctx.fillStyle = "rgba(0, 0, 0, 0.68)";
-                ctx.fillRect(0, 0, LOGICAL_W, LOGICAL_H);
-                ctx.fillStyle = "#ffffff";
-                ctx.font = "bold 36px Arial";
-                ctx.textAlign = "center";
-                ctx.fillText("PAUSED", LOGICAL_W / 2, LOGICAL_H / 2);
-            }
-
-            if (isGameOver) {
-                ctx.fillStyle = "rgba(0, 0, 0, 0.8)";
-                ctx.fillRect(0, 0, LOGICAL_W, LOGICAL_H);
-                ctx.fillStyle = "#ff3366";
-                ctx.font = "bold 40px Arial";
-                ctx.textAlign = "center";
-                ctx.fillText("SHIELD DEPLETED", LOGICAL_W / 2, LOGICAL_H / 2 - 24);
-                ctx.fillStyle = "#ffffff";
-                ctx.font = "20px Arial";
-                ctx.fillText(`Final Score: ${score}`, LOGICAL_W / 2, LOGICAL_H / 2 + 16);
-                ctx.fillStyle = "#00ffcc";
-                ctx.font = "15px Arial";
-                ctx.fillText("Tap screen or press 'R' to Play Again", LOGICAL_W / 2, LOGICAL_H / 2 + 52);
-            }
-        }
-
-        let lastFrameTime = performance.now();
-        let lastPresentedTime = performance.now();
-        let fpsSampleFrames = 0;
-        let fpsSampleElapsed = 0;
-
-        function mainLoop(now) {
-            const minFrameInterval = 1000 / targetFps;
-            const elapsedSincePresent = now - lastPresentedTime;
-
-            if (elapsedSincePresent + 0.35 >= minFrameInterval) {
-                const rawDt = (now - lastFrameTime) / (1000 / 60);
-                lastFrameTime = now;
-                lastPresentedTime = now;
-
-                const dt = Math.min(2.5, Math.max(0.1, rawDt));
-
-                fpsSampleFrames++;
-                fpsSampleElapsed += elapsedSincePresent;
-                if (fpsSampleElapsed >= 350) {
-                    const measuredFps = Math.round((fpsSampleFrames * 1000) / fpsSampleElapsed);
-                    fpsLiveEl.innerText = `${Math.min(targetFps, measuredFps)} FPS`;
-                    fpsSampleFrames = 0;
-                    fpsSampleElapsed = 0;
-                }
-
-                if (!isPaused) {
-                    update(dt);
-                }
-                draw();
-            }
-
-            requestAnimationFrame(mainLoop);
-        }
-
-        updateHUD();
-        requestAnimationFrame(mainLoop);
-    </script>
+      }, 15);
+    }
+
+    letterBox.addEventListener("click", finishTypingImmediately);
+
+    function moveNo() {
+      const pad = 24;
+      const maxX = Math.max(pad, window.innerWidth - noBtn.offsetWidth - pad);
+      const maxY = Math.max(82, window.innerHeight - noBtn.offsetHeight - pad);
+      const x = pad + Math.random() * (maxX - pad);
+      const y = 82 + Math.random() * (maxY - 82);
+
+      noBtn.style.position = "fixed";
+      noBtn.style.left = `${x}px`;
+      noBtn.style.top = `${y}px`;
+      noBtn.style.zIndex = "10";
+
+      dodgeCount++;
+      const noScale = Math.max(0.76, 1 - dodgeCount * 0.04);
+      noBtn.style.setProperty("--no-scale", noScale.toFixed(2));
+
+      noBtn.classList.remove("no-wiggle");
+      void noBtn.offsetWidth;
+      noBtn.classList.add("no-wiggle");
+
+      const line = dodgeLines[dodgeCount % dodgeLines.length];
+      subtitleText.textContent = line.text;
+      questionEmoji.textContent = line.emoji;
+
+      const yesScale = Math.min(1.26, 1 + dodgeCount * 0.045);
+      yesBtn.style.setProperty("--yes-scale", yesScale.toFixed(2));
+    }
+
+    function goHome() {
+      if (typeTimer) {
+        clearInterval(typeTimer);
+        typeTimer = null;
+      }
+
+      dodgeCount = 0;
+      questionEmoji.textContent = defaultQuestionEmoji;
+
+      noBtn.style.display = "inline-block";
+      noBtn.style.position = "static";
+      noBtn.style.left = "";
+      noBtn.style.top = "";
+      noBtn.style.zIndex = "";
+      noBtn.style.setProperty("--no-scale", "1");
+
+      yesBtn.style.setProperty("--yes-scale", "1");
+      updateYesButtonState();
+
+      envelopeCard.style.display = "none";
+      resultCard.style.display = "none";
+      giftCard.style.display = "none";
+      favoritesCard.style.display = "none";
+      questionCard.style.display = "block";
+      previousVisibleCard = questionCard;
+      setStep(1);
+    }
+
+    homeBtn.addEventListener("click", goHome);
+
+    noBtn.addEventListener("mouseenter", moveNo);
+    noBtn.addEventListener("touchstart", (e) => {
+      e.preventDefault();
+      moveNo();
+    }, { passive: false });
+    noBtn.addEventListener("click", (e) => {
+      e.preventDefault();
+      moveNo();
+    });
+
+    yesBtn.addEventListener("click", () => {
+      const toName = recipientInput.value.trim();
+      if (!toName) {
+        subtitleText.textContent = "Oops! Ilagay muna ang pangalan bago mag-Yes ♡";
+        recipientInput.classList.remove("input-shake");
+        void recipientInput.offsetWidth;
+        recipientInput.classList.add("input-shake");
+        recipientInput.focus();
+        showToast("Pangalan niya muna ang ilagay ♡");
+        return;
+      }
+
+      questionCard.style.display = "none";
+      noBtn.style.display = "none";
+      envelopeCard.style.display = "block";
+      previousVisibleCard = envelopeCard;
+      setStep(2);
+      playSweetChime();
+      spawnConfetti();
+    });
+
+    function openEnvelope() {
+      envelopeCard.style.display = "none";
+      resultCard.style.display = "block";
+      previousVisibleCard = resultCard;
+      setStep(3);
+      playSweetChime();
+      spawnConfetti();
+      showRandomLetter();
+    }
+
+    openEnvelopeBtn.addEventListener("click", openEnvelope);
+    openEnvelopeBtn.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        openEnvelope();
+      }
+    });
+
+    copyBtn.addEventListener("click", () => {
+      if (!currentFormattedLetter) return;
+      navigator.clipboard?.writeText(currentFormattedLetter).then(() => {
+        showToast("Letter copied to clipboard ♡");
+      });
+    });
+
+    saveTxtBtn.addEventListener("click", () => {
+      if (!currentFormattedLetter) return;
+      const blob = new Blob([currentFormattedLetter], { type: "text/plain;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `Letter-${currentLetterNumber}.txt`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      showToast("Saved as .TXT ♡");
+    });
+
+    let lastSpawn = 0;
+    document.addEventListener("mousemove", (e) => {
+      const now = Date.now();
+      if (now - lastSpawn < 55) return;
+      lastSpawn = now;
+
+      const heart = document.createElement("span");
+      heart.className = "heart";
+      heart.textContent = "♡";
+      heart.style.left = `${e.clientX}px`;
+      heart.style.top = `${e.clientY}px`;
+      document.body.appendChild(heart);
+
+      setTimeout(() => heart.remove(), 850);
+    });
+  </script>
 </body>
 </html>
